@@ -181,6 +181,7 @@ const idb=name=>({db:null,mem:null,
 const L=Object.assign(idb('ooc-archive'),{
   async load(){const a=this.mem?[...this.mem.values()]:await this.tx('readonly',s=>s.getAll());const hd=a.find(r=>r.id==='header');return{h:hd&&hd.h,items:a.filter(r=>r.id!=='header')}},
   async clear(){if(this.mem)return this.mem.clear();await this.tx('readwrite',s=>s.clear())},
+  async del(ids){if(this.mem)return ids.forEach(i=>this.mem.delete(i));await this.tx('readwrite',s=>{ids.forEach(i=>s.delete(i))})},
   async put(rs){if(!rs.length)return;if(this.mem)return rs.forEach(r=>this.mem.set(r.id,r));await this.tx('readwrite',s=>{rs.forEach(r=>s.put(r))})}});
 /* 그림 조각(암호문)은 글과 다른 곳에 둔다. 글 목록을 읽을 때 그림까지 읽지 않으려고. 쓰던 글(draft-local)도 암호문으로 여기에 둔다 */
 const B=Object.assign(idb('ooc-archive-img'),{
@@ -371,7 +372,7 @@ const shelf=()=>S.maps[S.mode],IT={get:i=>S.maps.ooc.get(i)||S.maps.log.get(i)||
 const IM=new Map;
 const S={mode:pref('mode')==='log'?'log':'ooc',maps:{ooc:new Map,log:new Map,pair:new Map},view:'list',pid:null,open:null,board:'log',pg:1,flt:'all',qall:false,draft:null,st:new Map,per:'all',h:null,key:null,recs:new Map,it:IT,set:{},q:'',cat:'all',tags:new Set,allTags:false,sel:null,show:100,src:[],foreign:null,off:false};
 /* 복사 기록: 기기마다 암호화된 기록 하나(stats-기기). 셀 때 모든 기기를 더하므로 폰과 PC에서 복사한 횟수가 서로 덮이지 않는다 */
-const DEV='stats-'+(()=>{const d=pref('dev')||uid();pref('dev',d);return pref('dev')||'web'})();
+let DEV='stats-'+(()=>{const d=pref('dev')||uid();pref('dev',d);return pref('dev')||'web'})();
 const isSt=id=>id.startsWith('stats-');
 const used=(id,since)=>{let n=0;for(const m of S.st.values()){const x=m[id];if(!x)continue;if(!since)n+=x.n||0;else for(const k in x.d||{})if(k>=since)n+=x.d[k]}return n};
 const usedAt=id=>{let t=0;for(const m of S.st.values())t=Math.max(t,m[id]?.t||0);return t};
@@ -381,7 +382,7 @@ async function flushSt(){clearTimeout(stT);if(!stDirty||!S.key)return;stDirty=fa
   const u=Math.max(Date.now(),(S.recs.get(DEV)?.u||0)+1);await track((async()=>{const rec=await seal(S.key,DEV,u,m);S.recs.set(DEV,rec);await store([rec])})())}
 let stats=pref('stats')||{},active=Date.now(),dl=null,sample=null;
 async function absorb(list){let n=0;const key=S.key,todo=[];for(const r of list){if(!r||typeof r.id!=='string'||!/^[\w-]{1,60}$/.test(r.id)||!(r.u>0))continue;const o=S.recs.get(r.id);if(o&&o.u>=r.u)continue;
-    if(r.del){S.recs.set(r.id,{id:r.id,u:r.u,del:1});S.it.delete(r.id);n++}else todo.push(r)}
+    if(r.del){S.recs.set(r.id,{id:r.id,u:r.u,del:1,...(r.rz?{rz:1}:{})});if(isSt(r.id)){S.st.delete(r.id);if(r.id===DEV)stDirty=false}else S.it.delete(r.id);n++}else todo.push(r)}
   for(let i=0;i<todo.length;i+=100)await Promise.all(todo.slice(i,i+100).map(async r=>{let d;try{d=await unseal(key,r)}catch(e){return}if(S.key!==key||S.recs.get(r.id)?.u>=r.u)return;
     S.recs.set(r.id,{id:r.id,u:r.u,iv:r.iv,ct:r.ct});if(isSt(r.id)){if(!(r.id===DEV&&stDirty))S.st.set(r.id,d);return}if(r.id==='settings')S.set=d;else S.it.set(r.id,d);n++}));return n}
 const newer=(src)=>{const m=new Map((src?src.items:[]).map(r=>[r.id,r.u]));return[...S.recs.values()].filter(r=>!(m.get(r.id)>=r.u))};
@@ -615,10 +616,28 @@ const okBlob=r=>r&&typeof r.id==='string'&&/^img-[a-z0-9]{6,20}-\d{1,3}$/.test(r
 async function takeBlobs(v,k){if(!Array.isArray(v.blobs)||!v.blobs.length)return;const rs=[],has=await B.keys().catch(()=>new Set),on=new Set(withPics().flatMap(imgsOf));for(const r of v.blobs){if(!okBlob(r)||has.has(r.id)||!on.has(r.id.split('-')[1]))continue;try{rs.push(k?await sealB(S.key,r.id,await openB(k,r)):{id:r.id,iv:r.iv,ct:r.ct})}catch(e){}}if(rs.length)try{await pushBlobs(rs)}catch(e){rs.forEach(r=>EB.set(r.id,r));fail('이 브라우저의 저장 공간이 모자라서 그림을 옮겨 담지 못했어요. 원래 파일은 지우지 마세요.')}}
 async function purge(ids){ids=[ids].flat();const gone=ids.map(i=>S.it.get(i)).filter(d=>d&&(d.kind==='log'||d.kind==='pair')),rs=ids.map(id=>({id,u:Math.max(Date.now(),(S.recs.get(id)?.u||0)+1,(LU.get(id)||0)+1),del:1}));
   for(const r of rs){S.recs.set(r.id,r);S.it.delete(r.id);gc.delete(r.id)}await track(store(rs));await dropImgs(gone)}
-async function addForeign(v,pass){const k=await importDek(await unwrap(pass,v.h));const mine=[];let n=0;
-  for(const r of v.items){const o=S.recs.get(r.id);if(o&&o.u>=r.u)continue;if(r.del)continue;if(r.id==='settings'&&S.recs.has('settings'))continue;
-    try{const d=await unseal(k,r);mine.push(await seal(S.key,r.id,r.u,d));if(r.id!=='settings'&&!isSt(r.id))n++}catch(e){}}
-  await absorb(mine);await store(mine);await takeBlobs(v,k);return n}
+/* 다른 보관함의 백업을 합친다. 여기 있던 글은 지우거나 휴지통에 넣지 않고, 복사 횟수는 큰 쪽을 남기고, 내용이 똑같은 OOC는 건너뛴다 */
+async function addForeign(v,pass){const k=await importDek(await unwrap(pass,v.h)),mine=[],got=[],c={add:0,upd:0,dup:0},have=new Map,names=new Map;
+  for(const d of S.maps.ooc.values()){if(d.group)names.set(d.group,Math.max(names.get(d.group)||0,d.n||0));if(!d.trash){const t=norm(d.body);have.set(t,(have.get(t)||new Set).add(d.group||''))}}
+  /* 양쪽이 같은 글(번호)을 나눠 가진 묶음. 이름만 같은 묶음과 구별한다 */
+  const both=new Set(v.items.map(r=>S.maps.ooc.get(r&&r.id)?.group).filter(Boolean));
+  for(const r of v.items){const o=S.recs.get(r.id);if(o&&o.u>=r.u)continue;if(r.del)continue;if(r.id==='settings'&&S.recs.has('settings'))continue;let d;try{d=await unseal(k,r)}catch(e){continue}
+    if(isSt(r.id)){const a=S.st.get(r.id);if(a){const m={...a};for(const i in d)if(!m[i]||(d[i].n||0)>=(m[i].n||0))m[i]=d[i];d=m}}
+    else if(r.id!=='settings'){const x=S.it.get(r.id);if(x&&!x.trash&&d.trash)continue;got.push({r,d,x,at:!x&&!d.kind&&!d.trash&&have.get(norm(d.body))});continue}
+    mine.push(await seal(S.key,r.id,r.u,d))}
+  const ref=new Set(got.flatMap(g=>(g.d.oocs||[]).map(x=>x.ref)).filter(Boolean)),by=new Map,used=new Set([...names.keys(),...got.map(g=>g.d.group)]);
+  for(const g of got)if(!g.x&&!g.d.kind&&g.d.group)by.set(g.d.group,[...(by.get(g.d.group)||[]),g]);else g.skip=!!g.at;
+  for(const[name,L]of by){const live=L.filter(g=>!g.d.trash),join=names.has(name)&&(both.has(name)||live.some(g=>g.at&&g.at.has(name)));L.sort((a,b)=>(a.d.n||0)-(b.d.n||0));
+    if(join){/* 사이트에 있는 묶음의 이어지는 글: 겹치는 글은 빼고 나머지는 뒤에 잇는다 */let n=names.get(name);for(const g of L)if(g.at&&g.at.has(name))g.skip=true;else if((g.d.n||0)<=n)g.d={...g.d,n:++n}}
+    else if(live.length&&live.every(g=>g.at))live.forEach(g=>g.skip=true);
+    else if(names.has(name)){let t=name,q=2;while(used.has(t))t=name+' '+q++;used.add(t);for(const g of L)g.d={...g.d,group:t}}}
+  for(const{r,d,x,skip}of got){if(skip&&!ref.has(r.id)){c.dup++;continue}mine.push(await seal(S.key,r.id,r.u,d));x?c.upd++:c.add++}
+  await absorb(mine);await store(mine);await takeBlobs(v,k);return c}
+const merged=c=>[c.add&&'새로 '+c.add+'개를 넣었어요',c.upd&&c.upd+'개는 더 최근 내용으로 바꿨어요',c.dup&&'이미 있는 똑같은 글 '+c.dup+'개는 건너뛰었어요'].filter(Boolean).join('. ')||'새로 넣을 글이 없어요. 이미 모두 있어요';
+/* 아티팩트 초기화: 글, 페어, 그림, 복사 기록을 모두 지운다. 비밀번호와 설정은 남긴다 */
+async function wipeAll(){clearTimeout(stT);stDirty=false;const gone=withPics(),now=Date.now(),rs=[...S.recs.values()].filter(r=>r.id!=='settings'&&!r.rz).map(r=>({id:r.id,u:Math.max(now,r.u+1,(LU.get(r.id)||0)+1),del:1,rz:1}));
+  for(const r of rs){S.recs.set(r.id,r);S.it.delete(r.id);gc.delete(r.id)}S.st.clear();const d=uid();pref('dev',d);DEV='stats-'+d;pref('stats',null);stats={};
+  const ok=await track(store(rs));await dropImgs(gone);return ok}
 async function sources(){const a=[];a.push(await L.load().catch(()=>({items:[]})));
   let v=null;try{v=JSON.parse($('#vault').textContent)}catch(e){}if(okVault(v))a.push(v);
   let r=null;if(R.db){try{r=await R.load();S.off=false;a.unshift(r)}catch(e){S.off=true}}
@@ -626,9 +645,12 @@ async function sources(){const a=[];a.push(await L.load().catch(()=>({items:[]})
 const pickHeader=()=>{if(!S.src.length)return null;const id=S.src[0].h.id;return S.src.filter(x=>x.h.id===id).map(x=>x.h).sort((a,b)=>b.hu-a.hu)[0]};
 async function enter(pass,then){let raw;try{raw=await unwrap(pass,S.h)}catch(e){throw{pw:1}}S.key=await importDek(raw);Object.assign(S,{recs:new Map,maps:{ooc:new Map,log:new Map,pair:new Map},st:new Map,set:{}});
   for(const s of S.src)if(s.h.id===S.h.id){await absorb(s.items);if(s.blobs)await takeBlobs(s)}
+  /* 초기화 표시는 다른 기기가 알 때까지 두었다가 45일 뒤에 치운다 */
+  const old=[...S.recs.values()].filter(r=>r.rz&&r.u<Date.now()-45*864e5).map(r=>r.id);for(const i of old)S.recs.delete(i);
   const hr={id:'header',u:S.h.hu,h:S.h};
   const okL=await store([hr,...newer(S.local?.h?.id===S.h.id?S.local:null)],[...(S.remote?.h?.hu===S.h.hu?[]:[hr]),...newer(S.remote)]);
-  S.foreign=null;for(const s of S.src)if(s.h.id!==S.h.id){try{const n=await addForeign(s,pass);if(n)toast(n+'개를 합쳤어요')}catch(e){S.foreign=s}}
+  if(old.length)try{L.del(old).catch(()=>{});if(R.db&&R.ready&&!R.git){const db=R.db;R.q=R.q.catch(()=>{}).then(async()=>{for(const i of old)await db.doc('vault/'+i).delete()}).catch(()=>{})}}catch(e){}
+  S.foreign=null;for(const s of S.src)if(s.h.id!==S.h.id){try{const c=await addForeign(s,pass);if(c.add+c.upd)toast(merged(c))}catch(e){S.foreign=s}}
   /* 파일에 들어 있던 내용을 이 기기에 다 옮겼으면 그 사본은 메모리에서 비운다 */
   if(okL&&L.db&&B.db&&!EB.size&&S.emb&&S.emb.h.id===S.h.id)$('#vault').textContent='null';S.src=[];S.local=S.remote=S.emb=null;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -663,7 +685,7 @@ let bodyT=0,bodyFn=null;
 const flushBody=()=>{clearTimeout(bodyT);const f=bodyFn;bodyFn=null;return f&&f()};
 
 /* ---------- 공통 화면 ---------- */
-let tt;function toast(msg,act,fn){$('#toast')?.remove();clearTimeout(tt);const t=h('div',{id:'toast',role:'status'},msg,act&&h('button',{onclick:()=>{t.remove();fn()}},act));(document.querySelector('dialog[open]')||document.body).append(t);tt=setTimeout(()=>t.remove(),act?7000:3200)}
+let tt;function toast(msg,act,fn,ms){$('#toast')?.remove();clearTimeout(tt);const t=h('div',{id:'toast',role:'status'},msg,act&&h('button',{onclick:()=>{t.remove();fn()}},act));(document.querySelector('dialog[open]')||document.body).append(t);tt=setTimeout(()=>t.remove(),ms||(act?7000:3200))}
 async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch(e){}
   const t=h('textarea',{style:'position:fixed;top:0;opacity:0',readonly:true});t.value=text;(document.querySelector('dialog[open]')||document.body).append(t);t.select();t.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();
   if(!ok)modal('직접 복사해 주세요',[h('p',{},'브라우저가 자동 복사를 막았어요. 아래 글을 길게 눌러 복사하세요.'),h('textarea',{rows:12,readonly:true,value:text,onfocus:e=>e.target.select()})]);return ok}
@@ -699,7 +721,8 @@ function main(){document.documentElement.dataset.mode=S.mode;$('#root').replaceC
   h('button',{id:'fab',cls:'go',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기'))));draw();detail()}
 const live=()=>[...S.it].filter(([,d])=>!d.trash);
 function draw(){note();if(LOG())return lgPage();side();list()}
-function note(){const n=$('#note');if(!n)return;const last=pref('backup')||0,ch=[...S.recs.values()].filter(r=>r.u>last&&r.id!=='settings'&&!isSt(r.id)).length,ms=[];if(S.warn)ms.push([S.warn,'확인',()=>{S.warn='';note()}]);
+const unsaved=()=>{const t=pref('backup')||0;return[...S.recs.values()].filter(r=>r.u>t&&!r.rz&&r.id!=='settings'&&!isSt(r.id)).length};
+function note(){const n=$('#note');if(!n)return;const last=pref('backup')||0,ch=unsaved(),ms=[];if(S.warn)ms.push([S.warn,'확인',()=>{S.warn='';note()}]);
   if(L.mem&&!R.ready)ms.push(['이 화면에서는 저장이 안 돼요. 닫기 전에 백업 파일을 받아 두세요.','백업',backupDlg]);
   if(R.git&&R.err)ms.push([ghWhy(isNaN(R.err)?R.err:+R.err)+' 지금은 이 기기에만 저장돼요.','저장소 설정',ghDlg]);
   if(R.git&&R.pause)ms.push(['깃허브가 잠시 쉬어 달라고 해서 '+Math.max(1,Math.ceil((R.pause-Date.now())/6e4))+'분쯤 뒤에 이어서 올려요. 글과 그림은 이 기기에 있어요.']);
@@ -1174,16 +1197,28 @@ document.addEventListener('paste',e=>{const c=e.clipboardData;if(!c||!S.key||doc
 
 /* ---------- 백업 ---------- */
 /* 그림이 많아도 메모리를 덜 쓰게 조각을 하나씩 읽어 파일에 이어 붙인다 */
-async function vaultParts(esc,noOrg=esc){await flushSt();const e=t=>esc?t.replace(/</g,'\\u003c'):t,out=[];let buf=[e(JSON.stringify({app:'ooc-archive',v:1,at:Date.now(),h:S.h,items:[...S.recs.values()]})).slice(0,-1)+',"blobs":['],sz=0,miss=0,far=0,first=true;
+async function vaultParts(esc,noOrg=esc){await flushSt();const e=t=>esc?t.replace(/</g,'\\u003c'):t,out=[];let buf=[e(JSON.stringify({app:'ooc-archive',v:1,at:Date.now(),h:S.h,items:[...S.recs.values()].filter(r=>!r.rz)})).slice(0,-1)+',"blobs":['],sz=0,miss=0,far=0,first=true;
   for(const i of picIds()){if(isOrg(i)&&noOrg)continue;for(const c of cids(i)){const r=await blobOf(c)||await R.blob(c).catch(()=>null);if(!r){isOrg(i)?far++:miss++;break}const t=e(JSON.stringify({id:r.id,iv:r.iv,ct:r.ct}));buf.push((first?'':',')+t);first=false;sz+=t.length;if(sz>8e6){out.push(new Blob(buf));buf=[];sz=0}}}
-  buf.push(']}');out.push(new Blob(buf));if(miss)toast('이 기기에 없는 그림이 있어서 그 그림은 백업에 빠졌어요.');else if(far)toast('원본 '+far+'장은 넣은 기기에만 있어서 빠졌어요. 그 기기에서도 백업해 주세요.');return out}
+  buf.push(']}');out.push(new Blob(buf));out.lost=miss+far;if(miss)toast('이 기기에 없는 그림이 있어서 그 그림은 백업에 빠졌어요.');else if(far)toast('원본 '+far+'장은 넣은 기기에만 있어서 빠졌어요. 그 기기에서도 백업해 주세요.');return out}
 async function pageHtml(){const e='</scr'+'ipt>';
   return new Blob(['<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>OOC 보관함</title>\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">\n<style id="css">'+$('#css').textContent+'</style>\n</head>\n<body>\n<div id="root" style="height:100%"><p style="padding:20px;font-family:sans-serif">불러오는 중이에요. 이 글이 계속 보이면 브라우저를 최신 버전으로 업데이트해 주세요.</p></div>\n<script id="vault" type="application/json">',...await vaultParts(true),e+'\n<script id="js">'+$('#js').textContent+e+'\n</body>\n</html>\n'],{type:'text/html'})}
-function backupDlg(){const done=async(e,n,f)=>{const b=e.target,o=b.textContent;b.disabled=true;b.textContent='만드는 중…';const t=Date.now();let d;try{d=await f()}catch(x){toast('백업 파일을 만들지 못했어요')}b.disabled=false;b.textContent=o;if(d&&d.size>25e6&&n==='index.html')toast('파일이 25MB를 넘어서 github 웹 화면에서는 올릴 수 없어요.');if(d&&await saveFile(n,d)){pref('backup',t);note();toast('백업 파일을 만들었어요')}};const sum=[S.maps.ooc,S.maps.log].map(m=>[...m.values()].filter(d=>!d.trash).length),all=picIds(),im=all.filter(i=>!isOrg(i)),og=all.filter(isOrg),wo=h('input',{type:'checkbox',id:'b-org',checked:true});
+async function takeBackup(b,n,f){const o=b.textContent;b.disabled=true;b.textContent='만드는 중…';const t=Date.now();let d,ok=false;try{d=await f()}catch(x){toast('백업 파일을 만들지 못했어요')}b.disabled=false;b.textContent=o;if(d&&d.size>25e6&&n==='index.html')toast('파일이 25MB를 넘어서 github 웹 화면에서는 올릴 수 없어요.');if(d&&await saveFile(n,d)){ok=true;pref('backup',t);note();toast('백업 파일을 만들었어요')}return ok}
+const jsonName=()=>'OOC백업-'+day()+'.json';
+function resetDlg(){if(S.view==='write'||upping||S.busy)return toast(S.busy?'태그를 다 붙인 뒤에 해 주세요':upping?'그림을 다 올린 뒤에 해 주세요':'쓰던 글을 먼저 저장하거나 지워 주세요');
+  const n=[S.maps.ooc,S.maps.pair,S.maps.log].map(m=>m.size),im=picIds().filter(i=>!isOrg(i)).length,what=[['OOC ',n[0],'개'],['페어 ',n[1],'개'],['페어 로그 ',n[2],'개'],['그림 ',im,'장']].filter(x=>x[1]).map(x=>x.join('')).join(', ');if(!S.recs.size||!what)return toast('지울 글이 없어요. 이미 비어 있어요');
+  let lost=0;const st=h('p',{id:'rs-st',role:'status'}),ok=h('input',{type:'checkbox',id:'rs-ok',onchange:()=>go.disabled=!ok.checked}),tx=h('span',{}),
+    go=armed('모두 지우고 초기화',async()=>{go.disabled=ok.disabled=true;go.textContent='지우는 중…';const y=await wipeAll();if(!S.key)return;d.close();Object.assign(S,{view:'list',pid:null,open:null,home:false,sel:null,pick:null,tags:new Set,cat:'all',q:''});main();if(y)toast('초기화했어요. 비밀번호와 설정은 그대로예요')},'한 번 더 누르면 모두 지워요');go.id='rs-go';
+  const paint=()=>{const c=unsaved();ok.checked=false;go.disabled=true;st.replaceChildren(c?h('b',{},'아직 백업하지 않은 글이 '+c+'개 있어요.'):h('b',{},'지금 있는 글은 모두 백업 파일에 담았어요.'),lost?' 그림 '+lost+'장은 이 기기에 없어서 빠졌어요. 넣은 기기에서 먼저 백업해 주세요.':'');tx.textContent=c?'백업하지 않은 글까지 모두 지워도 괜찮아요':'사이트에 불러와서 글이 보이는 것까지 확인했어요'};
+  const d=modal('아티팩트 초기화',[h('p',{},'이 아티팩트에 저장된 '+what+(what.endsWith('장')?'을':'를')+' 모두 지워요. 휴지통과 복사 기록도 비워요.'),h('p',{},'비밀번호와 설정(내 태그, 분류, 이름)은 남고, 사이트에 있는 글은 그대로예요.'),
+    h('div',{cls:'opt'},h('h3',{},'1. 백업 파일 받기'),st,h('button',{id:'rs-bk',cls:'go',onclick:async e=>{lost=0;const y=await takeBackup(e.target,jsonName(),async()=>{const o=await vaultParts(false);lost=o.lost;return new Blob(o,{type:'application/json'})});if(y)paint()}},'백업 파일 받기')),
+    h('div',{cls:'opt'},h('h3',{},'2. 사이트에 불러오기'),h('p',{},'사이트에서 백업을 열고 백업 파일 고르기로 이 파일을 넣으세요. 비밀번호를 물으면 이 아티팩트의 비밀번호를 넣으세요.')),
+    h('div',{cls:'opt'},h('h3',{},'3. 여기 비우기'),h('label',{cls:'ck'},ok,tx),go)]);paint()}
+function backupDlg(){const done=(e,n,f)=>takeBackup(e.target,n,f);const sum=[S.maps.ooc,S.maps.log].map(m=>[...m.values()].filter(d=>!d.trash).length),all=picIds(),im=all.filter(i=>!isOrg(i)),og=all.filter(isOrg),wo=h('input',{type:'checkbox',id:'b-org',checked:true});
   const dlg=modal('백업',[h('p',{},'OOC '+sum[0]+'개, 페어 로그 '+sum[1]+'개'+(im.length?', 그림 '+im.length+'장('+mbs(bytesOf(im))+')':'')+'. 암호화된 파일은 이 비밀번호로만 열려요.'),
     h('div',{cls:'opt'},h('h3',{},'사이트째 저장 (index.html)'),R.git&&h('p',{},'깃허브 저장소에 연결돼 있어서, 글을 넣을 때마다 이 파일을 다시 올리지 않아도 돼요.'),h('p',{cls:'small'},'글이 암호화되어 들어 있는 사이트 파일이에요. github.io에 올리면 폰과 PC 어디서든 비밀번호로 열 수 있어요. 새로 넣은 글까지 올리려면 다시 저장해서 덮어쓰세요.'+(og.length?' 그림 원본은 너무 커서 빠지고, 줄인 그림만 들어가요.':'')),h('button',{cls:'go',onclick:e=>done(e,'index.html',pageHtml)},'사이트 파일 받기')),
-    h('div',{cls:'opt'},h('h3',{},'내용만 저장 (.json)'),h('p',{cls:'small'},'암호화된 백업이에요. 다른 기기의 보관함에서 불러오면 합쳐져요.'),og.length>0&&h('label',{cls:'ck'},wo,'그림 원본 '+og.length+'장도 넣기 ('+mbs(bytesOf(og)*4/3)+')'),h('button',{onclick:e=>done(e,'OOC백업-'+day()+'.json',async()=>new Blob(await vaultParts(false,og.length>0&&!wo.checked),{type:'application/json'}))},'백업 파일 받기')),
-    h('div',{cls:'opt'},h('h3',{},'불러오기'),h('p',{cls:'small'},'지금 있는 글은 지우지 않고 합쳐요. 같은 글은 더 최근에 고친 쪽이 남아요.'),h('button',{onclick:()=>pickBackup(v=>importDlg(v))},'백업 파일 고르기')),
+    h('div',{cls:'opt'},h('h3',{},'내용만 저장 (.json)'),h('p',{cls:'small'},'암호화된 백업이에요. 다른 기기의 보관함에서 불러오면 합쳐져요.'),og.length>0&&h('label',{cls:'ck'},wo,'그림 원본 '+og.length+'장도 넣기 ('+mbs(bytesOf(og)*4/3)+')'),h('button',{onclick:e=>done(e,jsonName(),async()=>new Blob(await vaultParts(false,og.length>0&&!wo.checked),{type:'application/json'}))},'백업 파일 받기')),
+    h('div',{cls:'opt'},h('h3',{},'불러오기'),h('p',{cls:'small'},'지금 있는 글은 지우지 않고 합쳐요. 같은 글을 양쪽에서 고쳤으면 더 최근에 고친 쪽이 남아요.'),h('button',{onclick:()=>pickBackup(v=>importDlg(v))},'백업 파일 고르기')),
+    IN_CLAUDE&&h('div',{cls:'opt'},h('h3',{},'초기화'),h('p',{cls:'small'},'사이트로 옮긴 뒤 이 아티팩트에 저장된 글을 모두 지워요. 사이트에 있는 글은 그대로예요.'),h('button',{id:'b-reset',cls:'bad',onclick:()=>{dlg.close();resetDlg()}},'아티팩트 초기화')),
     h('div',{cls:'opt'},h('h3',{},'암호 없이 텍스트로 저장'),h('p',{cls:'small'},W('OOC만 담겨요. ','페어 로그의 글만 담기고 그림은 빠져요. ')+'누구나 읽을 수 있는 파일이니 온라인에 올리지 마세요.'),h('button',{onclick:()=>saveFile(W('OOC-텍스트-','페어로그-텍스트-')+day()+'.txt',(LOG()?live().sort((a,b)=>pname(a[1].pid).localeCompare(pname(b[1].pid),'ko')||a[1].board.localeCompare(b[1].board)||a[1].at-b[1].at).map(([,d])=>pname(d.pid)+' / '+BD[d.board]+' / '+ptitle(d)+'\n\n'+(d.oocs||[]).map(x=>x.t+'\n\n').join('')+plain(d.body)):live().map(([,d])=>d.body)).join('\n\n=====\n\n')||' ')},'텍스트로 받기'))])}
 async function mergeSame(v){const was=new Map([...S.recs].map(([i,r])=>[i,r.u])),n=await absorb(v.items);if(v.h.hu>S.h.hu)S.h=v.h;await track(store([{id:'header',u:S.h.hu,h:S.h},...[...S.recs.values()].filter(r=>was.get(r.id)!==r.u)]));await takeBlobs(v);document.querySelectorAll('dialog').forEach(d=>d.close());draw();detail();
   const back=[];for(const r of v.items)if(r&&!r.del&&!isSt(r.id)&&r.id!=='settings'&&S.recs.get(r.id)?.del)try{const d=await unseal(S.key,r);if(!d.trash)back.push([r.id,d])}catch(e){}
@@ -1191,7 +1226,7 @@ async function mergeSame(v){const was=new Map([...S.recs].map(([i,r])=>[i,r.u]))
   const m=modal('완전히 삭제했던 글이 있어요',[h('p',{},(n?n+'개를 불러왔어요. ':'')+'이 백업에는 전에 완전히 삭제한 글이나 페어 '+back.length+'개도 들어 있어요. 되살릴까요?')],h('button',{id:'i-back',cls:'go',onclick:async e=>{e.target.disabled=true;for(const[i,d]of back){for(const k in d.imgs||{})IM.set(k,d.imgs[k]);await save(i,d)}await takeBlobs(v);m.close();draw();toast(back.length+'개를 되살렸어요')}},'되살리기'))}
 function importDlg(v){if(v.h.id===S.h.id)return mergeSame(v).catch(()=>toast('백업 파일을 불러오지 못했어요'));
   const p=h('input',{type:'password',id:'i-pw',autocomplete:'off'}),er=h('p',{cls:'err',role:'alert'});
-  const d=modal('백업 불러오기',[h('label',{for:'i-pw'},'이 백업 파일의 비밀번호',p),er],h('button',{cls:'go',onclick:async e=>{e.target.disabled=true;try{const n=await addForeign(v,p.value);S.foreign=null;document.querySelectorAll('dialog').forEach(x=>x.close());draw();toast(n+'개를 불러왔어요')}catch(x){er.textContent='비밀번호가 맞지 않아요.';e.target.disabled=false}}},'불러오기'))}
+  const d=modal('백업 불러오기',[h('label',{for:'i-pw'},'이 백업 파일의 비밀번호',p),er],h('button',{cls:'go',onclick:async e=>{e.target.disabled=true;try{const c=await addForeign(v,p.value);S.foreign=null;document.querySelectorAll('dialog').forEach(x=>x.close());draw();toast(merged(c)+'.','',null,6000)}catch(x){er.textContent='비밀번호가 맞지 않아요.';e.target.disabled=false}}},'불러오기'))}
 
 /* ---------- AI 직접 연결: github.io에서만. 열쇠는 보관함 열쇠로 잠가 이 기기에만 두고, 저장소나 백업에는 넣지 않는다 ---------- */
 const aiName=()=>sample&&sample.n||'Claude';
