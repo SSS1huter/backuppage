@@ -50,7 +50,7 @@ header .btns{display:flex;gap:4px;margin-left:auto}
 #cats hr{width:100%;border:0;border-top:1px solid var(--line);margin:6px 0;flex:none}
 #listbox{overflow:auto;padding:12px 16px 96px}
 #bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}#bar select{width:auto;font-size:14px}#bar .small{margin-right:auto}
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.card{content-visibility:auto;contain-intrinsic-size:auto 150px}.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .card .open{display:block;text-align:left;border:0;padding:0;min-height:44px;background:none;font-weight:400;width:100%}
 .card b{display:block;font-size:17px;line-height:1.35}.card.on b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--hi)}
 .card .d{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -116,7 +116,7 @@ table.bd{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}.
 .pics{display:grid;gap:22px;padding:18px 0}.pics figure{margin:0;display:grid;justify-items:center;gap:8px}.pics figure>button{padding:0;border:0;min-height:0;background:var(--soft);border-radius:10px;overflow:hidden;max-width:100%;display:block}.pics img{display:block;max-width:100%;max-height:80vh;width:auto;height:auto}.pics figcaption{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;font-size:14px;color:var(--mute)}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:10px}.pg figure{margin:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;position:relative;display:grid}.pg img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block}.pg .row{gap:4px;padding:4px;justify-content:center;flex-wrap:nowrap}.pg button{min-width:40px;padding:4px 8px}.pg .ct{position:absolute;top:6px;left:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:0 9px;font-size:13px;font-weight:700}
 #page.drop{outline:4px dashed var(--pop);outline-offset:-8px}
-dialog.gv{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#17160f;color:#fff;overflow:hidden}dialog.gv[open]{display:grid}dialog.gv>div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;height:100%;min-height:0}.gv .st{display:grid;place-items:center;min-height:0;padding:8px}.gv .st img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0}.gv .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px}.gv .bar button{background:#2c2a20;color:#fff;border-color:#5a5642}.gv .bar button[aria-pressed=true]{border-color:#ff7fa6;color:#ff7fa6}.gv .bar input{flex:1 1 220px;max-width:480px;background:#2c2a20;color:#fff;border-color:#5a5642}.gv .bar span{font-size:14px;color:#cfcab2}
+dialog.gv{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#17160f;color:#fff;overflow:hidden}dialog.gv[open]{display:grid}dialog.gv>div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;height:100%;min-height:0}.gv .st{display:grid;place-items:center;min-height:0;padding:8px}.gv .st img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0}.gv .sd{grid-area:sd;background:#211f16;padding:14px;overflow:auto;display:grid;gap:10px;align-content:start;min-width:0}.gv .sd[hidden]{display:none}.gv .sd h3{margin:4px 0 0;font-size:16px}.gv .sd h3 small{margin-left:6px;color:#cfcab2;font-weight:500}.gv .sd .as{display:grid;gap:6px}.gv .sd button{background:#2c2a20;color:#fff;border-color:#5a5642}.gv .sd .as button{text-align:left}.gv .sd button[aria-pressed=true]{border-color:#ff7fa6;color:#ff7fa6}.gv .sd textarea{background:#2c2a20;color:#fff;border-color:#5a5642;min-height:64px;width:100%}.gv .sd .cm{border-top:1px solid #3d3a2c;padding-top:8px;display:grid;gap:2px}.gv .sd .cm p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.gv .sd .cm small{color:#cfcab2;flex:1}.gv .sd .cm .bare{background:none;border:0;color:#cfcab2;font-size:14px;padding:4px 6px}.gv .st{grid-area:st}.gv .bar{grid-area:bar}dialog.gv>div{grid-template-areas:'st' 'bar'}dialog.gv>#toast{height:auto;min-height:0;padding:8px 16px;gap:10px;background:#fff;color:#17160f}dialog.gv>div.on{grid-template-areas:'st' 'sd' 'bar';grid-template-rows:minmax(0,1fr) minmax(0,46dvh) auto}@media(min-width:900px){dialog.gv>div.on{grid-template-areas:'st sd' 'bar sd';grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) auto}.gv .sd{border-left:1px solid #3d3a2c}}.gv .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px}.gv .bar button{background:#2c2a20;color:#fff;border-color:#5a5642}.gv .bar button[aria-pressed=true]{border-color:#ff7fa6;color:#ff7fa6}.gv .bar input{flex:1 1 220px;max-width:480px;background:#2c2a20;color:#fff;border-color:#5a5642}.gv .bar span{font-size:14px;color:#cfcab2}
 .cr{overflow:hidden;background:var(--band);position:relative}.cr img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
 .pf{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;font-weight:800;color:var(--ink);flex:none}.pf.no{background:var(--soft);border:1.5px solid var(--line)}
 .pt{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;border-color:transparent;background:none;padding:8px 10px;font-size:17px;line-height:1.3}.pt>span:last-child{flex:1}.pt::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);flex:none;margin-right:4px;transition:transform .15s}.pt[aria-expanded=true]::after{transform:rotate(45deg)}.pt[aria-current=true]{background:var(--soft);border-color:var(--ink)}.duo{display:flex;flex:none}.duo .pf{width:34px;font-size:14px}.duo .pf+.pf{margin-left:-10px;box-shadow:0 0 0 2px var(--bg)}
@@ -179,6 +179,7 @@ const idb=name=>({db:null,mem:null,
   async tx(m,f){const run=d=>new Promise((ok,no)=>{const t=d.transaction('r',m),q=f(t.objectStore('r'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
     try{return await run(this.db||(this.db=await this.conn()))}catch(e){if(!e||!/InvalidState|Unknown/.test(e.name))throw e;this.db=await this.conn();return run(this.db)}}});
 const L=Object.assign(idb('ooc-archive'),{
+  async head(){const r=this.mem?this.mem.get('header'):await this.tx('readonly',s=>s.get('header'));return r&&r.h||null},
   async load(){const a=this.mem?[...this.mem.values()]:await this.tx('readonly',s=>s.getAll());const hd=a.find(r=>r.id==='header');return{h:hd&&hd.h,items:a.filter(r=>r.id!=='header')}},
   async clear(){if(this.mem)return this.mem.clear();await this.tx('readwrite',s=>s.clear())},
   async del(ids){if(this.mem)return ids.forEach(i=>this.mem.delete(i));await this.tx('readwrite',s=>{ids.forEach(i=>s.delete(i))})},
@@ -193,11 +194,13 @@ const B=Object.assign(idb('ooc-archive-img'),{
 /* ---------- 저장: Claude 온라인 저장소(아티팩트로 열었을 때만) ---------- */
 const Cloud={db:null,ready:false,left:0,q:Promise.resolve(),
   async open(){if(!IN_CLAUDE)return;this.db=await Promise.race([window.claude.use('db').catch(()=>null),new Promise(r=>setTimeout(r,12000,null))])},
-  async load(since){if(!this.db)return null;const items=[];let hd=null,last='',lim=40,wait=12000;
+  async head(){if(!this.db)return null;const x=await Promise.race([this.db.doc('vault/header').get(),nap(12000).then(()=>{throw new Error('timeout')})]);if(x.metadata&&x.metadata.fromCache)throw new Error('cache');return x.exists?x.data().h:null},
+  /* 글 크기를 보고 한 번에 받을 개수를 정한다(최대 800개). 너무 많아서 실패하면 줄여서 다시 받는다 */
+  async load(since,tick){if(!this.db)return null;const items=[];let hd=null,last='',lim=60,bad=0;
     for(;;){let q=this.db.collection('vault').orderBy('id').limit(lim);if(since)q=q.where('u','>',since);if(last)q=q.where('id','>',last);
-      const s=await Promise.race([q.get(),new Promise((_,n)=>setTimeout(n,wait,new Error('timeout')))]);if(s.metadata&&s.metadata.fromCache)throw new Error('cache');
-      let sz=1;for(const x of s.docs){const d=x.data();last=d.id;sz+=(d.ct||'').length;d.id==='header'?hd=d.h:items.push({...d})}if(s.docs.length<lim)break;wait=25000;lim=Math.max(10,Math.min(100,Math.round(lim*4e6/sz)))}
-    this.ready=true;return{h:hd,items}},
+      let x;try{x=await Promise.race([q.get(),nap(25000).then(()=>{throw new Error('timeout')})]);if(x.metadata&&x.metadata.fromCache)throw new Error('cache')}catch(e){if(++bad>3||e&&(e.code==='revoked'||e.code==='not_granted'))throw e;lim=Math.max(20,lim>>2);await nap(400*2**bad);continue}
+      bad=0;let sz=1;for(const y of x.docs){const d=y.data();last=d.id;sz+=(d.ct||'').length;d.id==='header'?hd=d.h:items.push({...d})}if(tick)tick(items.length);if(x.docs.length<lim)break;lim=Math.max(20,Math.min(800,Math.round(x.docs.length*2e6/sz)))}
+    if(!hd||!S.h||hd.id===S.h.id)this.ready=true;return{h:hd,items}},
   async blob(id){if(!this.db)return null;const s=await this.db.doc('blobs/'+id).get();return s.exists?{...s.data()}:null},
   drop(ids){if(!this.db)return;const q=new Set(pref('delq')||[]),u=upq();ids.forEach(i=>{q.add(i);u.delete(i)});pref('delq',[...q]);pref('upq',[...u]);drainDel()},
   put(rs,coll='vault'){if(!this.db||!this.ready||!rs.length)return Promise.resolve();
@@ -391,7 +394,7 @@ async function flushSt(){clearTimeout(stT);if(!stDirty||!S.key)return;stDirty=fa
 let stats=pref('stats')||{},active=Date.now(),dl=null,sample=null;
 async function absorb(list){let n=0;const key=S.key,todo=[];for(const r of list){if(!r||typeof r.id!=='string'||!/^[\w-]{1,60}$/.test(r.id)||!(r.u>0))continue;const o=S.recs.get(r.id);if(o&&o.u>=r.u)continue;
     if(r.del){S.recs.set(r.id,{id:r.id,u:r.u,del:1,...(r.rz?{rz:1}:{})});if(isSt(r.id)){S.st.delete(r.id);if(r.id===DEV)stDirty=false}else S.it.delete(r.id);n++}else todo.push(r)}
-  for(let i=0;i<todo.length;i+=100)await Promise.all(todo.slice(i,i+100).map(async r=>{let d;try{d=await unseal(key,r)}catch(e){return}if(S.key!==key||S.recs.get(r.id)?.u>=r.u)return;
+  for(let i=0;i<todo.length;i+=400)await Promise.all(todo.slice(i,i+400).map(async r=>{let d;try{d=await unseal(key,r)}catch(e){return}if(S.key!==key||S.recs.get(r.id)?.u>=r.u)return;
     S.recs.set(r.id,{id:r.id,u:r.u,iv:r.iv,ct:r.ct});if(isSt(r.id)){if(!(r.id===DEV&&stDirty))S.st.set(r.id,d);return}if(r.id==='settings')S.set=d;else S.it.set(r.id,d);n++}));return n}
 const newer=(src)=>{const m=new Map((src?src.items:[]).map(r=>[r.id,r.u]));return[...S.recs.values()].filter(r=>!(m.get(r.id)>=r.u))};
 /* 이 기기에 적는 일(jobs)이 끝나야 잠근다. 온라인으로 보내는 일은 뒤에서 하고 기다리지 않는다 */
@@ -472,6 +475,7 @@ const openB=async(key,r)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-
    열쇠(토큰)는 보관함 열쇠로 잠가 이 기기에만 둔다. 백업 파일이나 사이트 파일에는 들어가지 않는다 */
 const nap=ms=>new Promise(z=>setTimeout(z,ms)),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const gitSha=async t=>{const b=enc.encode(t);return hex(await crypto.subtle.digest('SHA-1',cat([enc.encode('blob '+b.length+'\0'),b])))};
+const vtext=x=>JSON.stringify(x.h?{id:'header',u:x.u,h:x.h}:x.del?{id:x.id,u:x.u,del:1}:{id:x.id,u:x.u,iv:x.iv,ct:x.ct});
 class GE extends Error{constructor(s,m){super(m||String(s));this.s=s}}
 const Git={git:true,db:null,ready:false,cfg:null,map:null,tree:'',gen:0,busy:false,err:'',pause:0,pi:0,at:0,up:new Map,ing:new Map,tm:0,since:0,wrote:0,
   fresh:()=>({c:'',v:{},i:{},st:0}),
@@ -487,20 +491,41 @@ const Git={git:true,db:null,ready:false,cfg:null,map:null,tree:'',gen:0,busy:fal
       throw new GE(q.status,msg)}},
   get root(){return'/repos/'+this.cfg.o+'/'+this.cfg.r},
   async check(){const x=await this.api('GET',this.root);if(!x.private)throw new GE('public');this.cfg.b=x.default_branch||'main'},
-  /* 저장소에서 달라진 것만 받는다. 돌려주는 값: 없으면 null, 있으면 {h,items} */
-  async pull(tick){let head='';try{head=(await this.api('GET',this.root+'/git/ref/heads/'+this.cfg.b)).object.sha}catch(e){if(e.s!==409&&e.s!==404)throw e}
+  /* 저장소에서 달라진 것을 찾는다. 달라진 것이 없으면 null */
+  async look(){let head='';try{head=(await this.api('GET',this.root+'/git/ref/heads/'+this.cfg.b)).object.sha}catch(e){if(e.s!==409&&e.s!==404)throw e}
     if(!head){this.map=this.fresh();this.tree='';return null}if(head===this.map.c&&this.tree)return null;
     const c=await this.api('GET',this.root+'/git/commits/'+head),t=await this.api('GET',this.root+'/git/trees/'+c.tree.sha+'?recursive=1');if(t.truncated)throw new GE('big');
-    const v={},img={},need=[];for(const x of t.tree){if(x.type!=='blob')continue;let m=/^vault\/([\w-]{1,60})\.json$/.exec(x.path);if(m){const o=this.map.v[m[1]];v[m[1]]=o&&o.s===x.sha?o:{s:x.sha,u:0,z:x.size};if(v[m[1]].u===0)need.push([m[1],x.sha,x.size||0])}m=/^img\/([a-z0-9]{6,20})$/.exec(x.path);if(m)img[m[1]]={s:x.sha,z:x.size||0}}
-    const items=[];let h0=null,n=0;await this.texts(need,(id,txt)=>{n++;if(tick&&n%20===0)tick(n,need.length);let x;try{x=JSON.parse(txt)}catch(e){return}if(!x||x.id!==id||!(x.u>0))return;v[id].u=x.u;if(id==='header')h0=x.h;else items.push(x)});
+    const v={},img={},need=[],pk={ix:'',L:{}};for(const x of t.tree){if(x.type!=='blob')continue;let m=/^vault\/([\w-]{1,60})\.json$/.exec(x.path);if(m){const o=this.map.v[m[1]];v[m[1]]=o&&o.s===x.sha?o:{s:x.sha,u:0,z:x.size};if(v[m[1]].u===0)need.push([m[1],x.sha,x.size||0])}m=/^img\/([a-z0-9]{6,20})$/.exec(x.path);if(m)img[m[1]]={s:x.sha,z:x.size||0};
+      if(x.path==='pack/index.json')pk.ix=x.sha;else{m=/^pack\/([a-z0-9]{6,20})$/.exec(x.path);if(m)pk.L[m[1]]=x.sha}}
     /* 저장소에 글이 있는데 보관함 정보를 못 읽었으면 멈춘다. 비어 있다고 여기면 새 보관함으로 덮어쓸 수 있다 */
-    if(Object.keys(v).length&&(!v.header||!h0&&need.some(x=>x[0]==='header')||h0&&!(h0.id&&h0.salt)))throw new GE('read');
-    return{h:h0,items,next:{c:head,v,i:img,st:this.map.st||0},tree:c.tree.sha}},
+    if(Object.keys(v).length&&!v.header)throw new GE('read');return{head,tree:c.tree.sha,v,img,need,pk}},
+  okH:h=>!!(h&&h.id&&h.salt),
+  async headOf(l){let x=null;try{x=JSON.parse(dec.decode(await this.api('GET',this.root+'/git/blobs/'+l.v.header.s,null,true)))}catch(e){if(e.s)throw e}if(!x||x.id!=='header'||!this.okH(x.h))throw new GE('read');return x.h},
+  async read(l,tick){const items=[],{v,need}=l;let h0=null,n=0;const put=(id,txt)=>{n++;if(tick&&n%20===0)tick(n,need.length);let x;try{x=JSON.parse(txt)}catch(e){return}if(!x||x.id!==id||!(x.u>0))return;v[id].u=x.u;if(id==='header')h0=x.h;else items.push(x)};
+    await this.texts(await this.unpack(l,put),put);
+    if(need.some(x=>x[0]==='header')&&!this.okH(h0))throw new GE('read');
+    return{h:h0,items,next:{c:l.head,v,i:l.img,st:this.map.st||0,pk:l.pk},tree:l.tree}},
+  /* 저장소에서 달라진 것만 받는다. 돌려주는 값: 없으면 null, 있으면 {h,items} */
+  async pull(tick){const l=await this.look();return l&&this.read(l,tick)},
+  /* 받을 글이 많으면 묶음(pack)부터 받는다. 묶음 속 글은 글 파일과 지문(sha)이 똑같을 때만 쓰고, 없는 글만 따로 받는다 */
+  async unpack(l,put){const ks=Object.values(l.pk.L);if(l.need.length<120||!ks.length)return l.need;const want=new Map(l.need.map(x=>[x[1],x]));let k=0;
+    await Promise.all([0,1,2,3].map(async()=>{while(k<ks.length&&want.size){let t;try{t=dec.decode(await this.api('GET',this.root+'/git/blobs/'+ks[k++],null,true))}catch(e){if(e.s==='stop'||e.s==='net'||e.s===401)throw e;continue}
+      const L=t.split('\n');for(let i=0;i<L.length;i+=200)await Promise.all(L.slice(i,i+200).map(async y=>{const g=await gitSha(y),x=want.get(g);if(x){want.delete(g);put(x[0],y)}}))}}));return[...want.values()]},
+  /* 새 기기가 빨리 받도록 글을 몇 개의 묶음으로도 올려 둔다. 글 파일이 원본이고 묶음은 없어도 된다. 묶이지 않은 글이 150개 넘게 쌓였을 때만 한다 */
+  async packs(){if(!this.db||!this.ready||!S.key||this.map.c===''||navigator.connection?.saveData)return;if(this.busy||this.dirty().length){this.pt=setTimeout(()=>this.packs(),8e3);return}
+    const gen=this.gen,E=Object.entries(this.map.v).filter(([i,o])=>i!=='header'&&!isSt(i)&&o.u>0);if(E.length<200)return;this.busy=true;
+    try{if(!this.map.pk){const t=await this.api('GET',this.root+'/git/trees/'+this.tree+'?recursive=1'),pk={ix:'',L:{}};for(const x of t.tree){const m=/^pack\/([a-z0-9]{6,20})$/.exec(x.path);if(m)pk.L[m[1]]=x.sha;if(x.path==='pack/index.json')pk.ix=x.sha}this.map.pk=pk}
+      const pk=this.map.pk;let ix={};if(pk.ix)try{ix=JSON.parse(dec.decode(await this.api('GET',this.root+'/git/blobs/'+pk.ix,null,true))).p||{}}catch(e){if(e.s)throw e}for(const i in ix)if(!pk.L[i])delete ix[i];
+      const on=new Set(Object.values(ix).flat()),live=new Set(E.map(x=>x[1].s.slice(0,10))),stale=[...on].filter(x=>!live.has(x)).length,free=E.filter(x=>!on.has(x[1].s.slice(0,10))),all=stale>Math.max(400,E.length*.6)||Object.keys(pk.L).length>11||Object.keys(pk.L).some(i=>!ix[i]);
+      if(!all&&free.length<150)return;const lots=[];let cur=null;for(const[i,o]of all?E:free){const x=S.recs.get(i);if(!x||x.u!==o.u)continue;const t=vtext(x);if(await gitSha(t)!==o.s)continue;if(!cur||cur.z+t.length>1.2e6)lots.push(cur={z:0,t:[],k:[]});cur.t.push(t);cur.k.push(o.s.slice(0,10));cur.z+=t.length+1}
+      if(!lots.length)return;const add=[],nix=all?{}:ix;for(const q of lots){const id=uid();add.push({p:'pack/'+id,s:(await this.api('POST',this.root+'/git/blobs',{content:q.t.join('\n'),encoding:'utf-8'})).sha,id});nix[id]=q.k}
+      const t=JSON.stringify({p:nix});await this.commit([...add,...(all?Object.keys(pk.L).map(i=>({p:'pack/'+i,s:null})):[]),{p:'pack/index.json',t}]);this.map.pk={ix:await gitSha(t),L:{...(all?{}:pk.L),...Object.fromEntries(add.map(x=>[x.id,x.s]))}};await this.keep()}
+    catch(e){if(e.s==='moved')this.tree=''}finally{if(gen===this.gen)this.busy=false}},
   take(p){if(p){this.map=p.next;this.tree=p.tree}},
   /* 글은 한 번에 여러 개씩 읽고, 안 되면 하나씩 읽는다 */
   async texts(list,put){const gs=[];let g=[],z=0;for(const x of list){if(g.length&&(g.length>=60||z+x[2]>1.2e6)){gs.push(g);g=[];z=0}g.push(x);z+=x[2]}if(g.length)gs.push(g);
     const one=async([id,sha])=>put(id,dec.decode(await this.api('GET',this.root+'/git/blobs/'+sha,null,true)));let k=0;
-    await Promise.all([0,1,2].map(async()=>{while(k<gs.length){const q=gs[k++];let d=null;if(q.length>1)try{d=(await this.api('POST','/graphql',{query:'query($o:String!,$r:String!){repository(owner:$o,name:$r){'+q.map((x,i)=>'a'+i+':object(oid:"'+x[1]+'"){... on Blob{text isTruncated}}').join(' ')+'}}',variables:{o:this.cfg.o,r:this.cfg.r}})).data?.repository}catch(e){if(e.s==='stop'||e.s==='net'||e.s===401)throw e}
+    await Promise.all([0,1,2,3,4].map(async()=>{while(k<gs.length){const q=gs[k++];let d=null;if(q.length>1)try{d=(await this.api('POST','/graphql',{query:'query($o:String!,$r:String!){repository(owner:$o,name:$r){'+q.map((x,i)=>'a'+i+':object(oid:"'+x[1]+'"){... on Blob{text isTruncated}}').join(' ')+'}}',variables:{o:this.cfg.o,r:this.cfg.r}})).data?.repository}catch(e){if(e.s==='stop'||e.s==='net'||e.s===401)throw e}
       for(let i=0;i<q.length;i++){const a=d&&d['a'+i];if(a&&typeof a.text==='string'&&!a.isTruncated)put(q[i][0],a.text);else await one(q[i])}}}))},
   /* 조회 수 기록은 볼 때마다 바뀌어서 한 시간에 한 번만 올린다 */
   dirty(){if(!S.key)return[];const m=this.map.v,L=[...S.recs.values()].filter(x=>x.id!=='header'&&x.u>(m[x.id]?.u||0)),st=Date.now()-(this.map.st||0)>36e5;const a=L.filter(x=>st||!isSt(x.id));if(S.h.hu>(m.header?.u||0))a.unshift({id:'header',u:S.h.hu,h:S.h});return a},
@@ -510,7 +535,7 @@ const Git={git:true,db:null,ready:false,cfg:null,map:null,tree:'',gen:0,busy:fal
   async push(){
     if(!this.map.c){const t=JSON.stringify({id:'header',u:S.h.hu,h:S.h}),x=await this.api('PUT',this.root+'/contents/vault/header.json',{message:'backup',content:b64(enc.encode(t))});this.map=this.fresh();this.map.c=x.commit.sha;this.tree=(await this.api('GET',this.root+'/git/commits/'+x.commit.sha)).tree.sha;this.map.v.header={s:await gitSha(t),u:S.h.hu};await this.keep()}
     /* 글 먼저 */
-    for(;;){const L=[];let z=0,more=false;for(const x of this.dirty()){const t=JSON.stringify(x.h?{id:'header',u:x.u,h:x.h}:x.del?{id:x.id,u:x.u,del:1}:{id:x.id,u:x.u,iv:x.iv,ct:x.ct});if(L.length&&(L.length>=400||z+t.length>5e6)){more=true;break}L.push({p:'vault/'+x.id+'.json',t,id:x.id,u:x.u});z+=t.length}
+    for(;;){const L=[];let z=0,more=false;for(const x of this.dirty()){const t=vtext(x);if(L.length&&(L.length>=400||z+t.length>5e6)){more=true;break}L.push({p:'vault/'+x.id+'.json',t,id:x.id,u:x.u});z+=t.length}
       if(!L.length)break;await this.commit(L);for(const x of L){this.map.v[x.id]={s:await gitSha(x.t),u:x.u};if(isSt(x.id))this.map.st=Date.now()}await this.keep();note();if(!more)break}
     /* 그림: 작은 것부터. 이 기기에 조각이 다 있는 것만 */
     const has=await B.keys(),L=picIds().filter(i=>IM.has(i)&&!this.map.i[i]&&cids(i).length&&cids(i).every(c=>has.has(c))).sort((a,b)=>IM.get(a).s-IM.get(b).s);this.pi=L.length;note();
@@ -531,8 +556,8 @@ const Git={git:true,db:null,ready:false,cfg:null,map:null,tree:'',gen:0,busy:fal
   async open(cfg,map,tree){this.stop();this.cfg=cfg;this.db=true;this.map=map||null;this.tree=tree||'';
     if(!this.map){const x=await B.get('gh-map').catch(()=>null);if(x&&x.k===cfg.o+'/'+cfg.r+'#'+S.h.id&&x.m&&x.m.v){this.map=x.m;this.tree=x.tr||''}else this.map=this.fresh()}
     /* 이 기기에 없는 글은 받은 적 없는 것으로 친다 */
-    for(const i in this.map.v)if(i!=='header'&&!(S.recs.get(i)?.u>=this.map.v[i].u)){delete this.map.v[i];this.tree=''}this.ready=true},
-  stop(){this.gen++;clearTimeout(this.tm);Object.assign(this,{db:null,ready:false,cfg:null,map:null,tree:'',busy:false,err:'',pause:0,pi:0,since:0});this.up.clear();this.ing.clear()},
+    for(const i in this.map.v)if(i!=='header'&&!(S.recs.get(i)?.u>=this.map.v[i].u)){delete this.map.v[i];this.tree=''}this.ready=true;clearTimeout(this.pt);this.pt=setTimeout(()=>this.packs(),2e4)},
+  stop(){this.gen++;clearTimeout(this.tm);clearTimeout(this.pt);Object.assign(this,{db:null,ready:false,cfg:null,map:null,tree:'',busy:false,err:'',pause:0,pi:0,since:0});this.up.clear();this.ing.clear()},
   put(){this.kick();return Promise.resolve()},
   drop(ids){const q=new Set(pref('delq')||[]);ids.forEach(i=>q.add(i));pref('delq',[...q]);this.kick()},
   async blob(c){const i=c.split('-')[1],k=+c.split('-')[2],o=this.map&&this.map.i[i];if(!o)return null;if(!this.ing.has(i)){const p=(async()=>{const b=await this.api('GET',this.root+'/git/blobs/'+o.s,null,true);if(str(b,0,4)!=='PBK1')return null;const st=u32(b,4),out=[];for(let p=8,n=0;p<b.length;p+=st,n++)out.push({id:'img-'+i+'-'+n,iv:b64(b.slice(p,p+12)),ct:b64(b.slice(p+12,Math.min(p+st,b.length)))});await B.put(out).catch(()=>{});return out})();this.ing.set(i,p);p.then(()=>setTimeout(()=>this.ing.delete(i),2e4),()=>this.ing.delete(i))}
@@ -567,10 +592,14 @@ function ghOther(c,p){const n=[...S.maps.ooc.values(),...S.maps.log.values(),...
 /* 처음 쓰는 기기에서 저장소의 보관함 가져오기 */
 function ghGate(){const own=!!OWN&&!S.h;gate(er=>{const[a,b]=ghFields();return[own?[h('p',{},h('b',{},'주인만 열 수 있는 보관함이에요.')),h('p',{},'이 브라우저에서는 처음이라 저장소 열쇠가 한 번 필요해요. 다음부터는 비밀번호만 넣으면 돼요.')]:h('p',{},'다른 기기에서 저장소에 올려 둔 보관함을 가져와요.'),OWN?null:h('label',{for:'g-repo'},'비공개 저장소',a),h('label',{for:'g-tok'},'저장소 열쇠 (github_pat_…)',b),er,h('button',{cls:'go'},own?'다음':'가져오기'),own?null:h('details',{},h('summary',{style:'cursor:pointer;min-height:36px'},'열쇠가 없으면'),ghHelp()),own?null:h('button',{type:'button',onclick:boot},'뒤로')].flat().filter(Boolean)},
     async f=>{const c=ghCfg(OWN||$('#g-repo').value,$('#g-tok').value);if(!c)return OWN?'열쇠를 넣어 주세요.':'저장소는 아이디/저장소이름처럼 적고, 열쇠도 넣어 주세요.';const b=f.querySelector('button.go');
-      try{Git.stop();Git.cfg=c;Git.map=Git.fresh();await Git.check();const p=await Git.pull((x,y)=>b.textContent='읽는 중 '+x+'/'+y);if(!p||!p.h){Git.stop();if(own)return void newGate(c);return'저장소가 아직 비어 있어요. 먼저 보관함을 만들거나 백업 파일로 시작한 뒤, 설정에서 저장소를 연결하세요.'}
+      try{Git.stop();Git.cfg=c;Git.map=Git.fresh();await Git.check();const l=await Git.look();if(!l||!l.v.header){Git.stop();if(own)return void newGate(c);return'저장소가 아직 비어 있어요. 먼저 보관함을 만들거나 백업 파일로 시작한 뒤, 설정에서 저장소를 연결하세요.'}
+        const p={h:await Git.headOf(l),n:0,all:l.need.length},go=()=>{p.n=0;const l2={...l,v:Object.fromEntries(Object.entries(l.v).map(([i,o])=>[i,{...o}]))};p.rest=Git.read(l2,n=>p.n=n);p.rest.catch(()=>{})};p.go=go;go();
         if(S.void&&S.void!==p.h.id){await L.clear();await B.clear();for(const k of['delq','upq'])pref(k,[]);for(const k of['gh','ai'])pref(k,null)}S.void=null;ghGate2(c,p)}catch(e){Git.stop();if(!e.s)console.error(e);return OWN&&e.s===404?'이 열쇠로는 이 보관함을 열 수 없어요.':ghWhy(e.s)}})}
-function ghGate2(c,p){S.src=[{h:p.h,items:p.items}];S.local=S.remote=S.emb=null;S.h=p.h;S.locking=false;gate(er=>[h('p',{},'저장소를 찾았어요. 그 보관함의 비밀번호를 넣어 주세요.'),pw('pw','비밀번호','current-password'),er,h('button',{cls:'go'},'열기')],
-    async f=>{const v=f.querySelector('#pw').value,h0=S.h;await enter(v,async()=>{await ghSave(c);const m=p.next;for(const i in m.v)if(i!=='header'&&!m.v[i].u)delete m.v[i];await Git.open(c,m,p.tree);R=Git;note();Git.run()})})}
+/* p.rest가 있으면 글을 아직 받는 중이다. 비밀번호가 맞는지는 먼저 확인하고, 다 받을 때까지 기다린다 */
+function ghGate2(c,p){S.src=[];S.local=S.remote=S.emb=null;S.h=p.h;S.locking=false;gate(er=>[h('p',{},'저장소를 찾았어요. 그 보관함의 비밀번호를 넣어 주세요.'),pw('pw','비밀번호','current-password'),er,h('button',{cls:'go'},'열기')],
+    async f=>{const v=f.querySelector('#pw').value,b=f.querySelector('button.go');let raw,q=p;try{raw=await unwrap(v,p.h)}catch(e){throw{pw:1}}
+      if(p.rest){const t=setInterval(()=>b.textContent='글을 받는 중 '+p.n+'/'+p.all,200);try{q=await p.rest}catch(e){p.go();return ghWhy(e.s)}finally{clearInterval(t)}b.textContent='여는 중…'}
+      S.h=q.h||p.h;S.src=[{h:S.h,items:q.items}];await enter(v,async()=>{await ghSave(c);const m=q.next;for(const i in m.v)if(i!=='header'&&!m.v[i].u)delete m.v[i];await Git.open(c,m,q.tree);R=Git;note();Git.run()},false,raw)})}
 const upq=()=>new Set(pref('upq')||[]);
 /* 원본 그림(orig…)은 줄인 그림과 따로 둔다. 온라인 100MB를 원본이 다 채우면 글이 못 올라가므로, 그림이 75MB를 넘으면 원본은 이 기기와 백업 파일에만 둔다 */
 const isOrg=i=>i.startsWith('orig'),picIds=()=>[...new Set(withPics().flatMap(imgsOf))],bytesOf=L=>L.reduce((a,i)=>a+(IM.get(i)?.s||0),0);let orgHere=0;
@@ -651,28 +680,40 @@ const merged=c=>[c.add&&'새로 '+c.add+'개를 넣었어요',c.upd&&c.upd+'개�
 async function wipeAll(){clearTimeout(stT);stDirty=false;const gone=withPics(),now=Date.now(),rs=[...S.recs.values()].filter(r=>r.id!=='settings'&&!r.rz).map(r=>({id:r.id,u:Math.max(now,r.u+1,(LU.get(r.id)||0)+1),del:1,rz:1}));
   for(const r of rs){S.recs.set(r.id,r);S.it.delete(r.id);gc.delete(r.id)}S.st.clear();const d=uid();pref('dev',d);DEV='stats-'+d;pref('stats',null);stats={};
   const ok=await track(store(rs));await dropImgs(gone);return ok}
-async function sources(){const a=[];a.push(await L.load().catch(()=>({items:[]})));
-  let v=null;try{v=JSON.parse($('#vault').textContent)}catch(e){}if(okVault(v))a.push(v);
-  let r=null;if(R.db){try{r=await R.load();S.off=false;a.unshift(r)}catch(e){S.off=true}}
-  S.src=a.filter(x=>x&&x.h);S.local=a.find(x=>x!==r&&x!==v);S.remote=r;S.emb=okVault(v)?v:null}
+/* 여는 데 필요한 것을 준비한다. 보관함 정보만 바로 읽고, 글(local)과 온라인(head, rem)은 비밀번호를 넣는 동안 뒤에서 읽는다 */
+let pre=null;
+async function prep(){await Promise.all([!L.db&&!L.mem&&L.open(),!B.db&&!B.mem&&B.open()]);let v=null;try{v=JSON.parse($('#vault').textContent)}catch(e){}const p=pre={lh:await L.head().catch(()=>null),v:okVault(v)?v:null,n:0,local:L.load().catch(()=>({items:[]}))};
+  if(IN_CLAUDE){const on=R.db?Promise.resolve():R.open();p.head=on.then(()=>R.head());p.rem=on.then(()=>R.load(0,n=>p.n=n));p.head.catch(()=>{});p.rem.catch(()=>{})}else p.head=p.rem=Promise.resolve(null);return p}
+/* 이 기기에 글이 있으면 그것으로 바로 열고 온라인 글은 연 뒤에 합친다. 없거나 온라인에 다른 보관함이 있으면 온라인을 다 읽고 연다 */
+async function openUp(pass,b){const p=pre,l=await p.local;let rh=null,rem=null,late=false;
+  if(IN_CLAUDE){try{rh=await Promise.race([p.head,nap(2500)])}catch(e){}
+    const mine=p.lh||p.v&&p.v.h;if(!mine||rh&&rh.id!==mine.id){const t=setInterval(()=>{if(b)b.textContent='글을 불러오는 중 '+p.n+'개'},250);try{rem=await p.rem;S.off=false}catch(e){S.off=true;if(!mine)throw e}finally{clearInterval(t)}if(rem)R.ready=true}else late=true}
+  S.src=[rem,l,p.v].filter(x=>x&&x.h);S.local=l;S.remote=rem;S.emb=p.v;S.h=pickHeader()||S.h;if(rh&&rh.id===S.h.id&&rh.hu>S.h.hu)S.h=rh;
+  S.wait=late;try{await enter(pass,null,late)}catch(e){/* 다른 기기에서 비밀번호를 바꿨는데 그 소식이 늦게 온 경우 */
+    if(!e.pw||!late||rh||p.told)throw e;p.told=1;rh=await p.head.catch(()=>null);if(!(rh&&rh.id===S.h.id&&rh.hu>S.h.hu))throw e;S.h=rh;await enter(pass,null,late)}if(!late)return;
+  p.rem.then(r=>mergeCloud(r,p,l),()=>{if(pre!==p||!S.key)return;S.wait=false;S.off=true;note();return settle()}).catch(e=>{console.error(e);S.wait=false;S.off=true;note()})}
+async function mergeCloud(r,p,l){const k=S.key;if(!k||pre!==p)return;if(!r){S.wait=false;note();return settle()}
+  if(r.h&&r.h.id!==S.h.id){R.ready=false;S.wait=false;return fail('온라인에 다른 보관함이 있어서 합치지 않았어요. 새로고침한 뒤 다시 열어 주세요.')}
+  const u0=S.h.hu;if(r.h&&r.h.hu>u0)S.h=r.h;const n=await absorb(r.items);if(S.key!==k)return;prune();const hr={id:'header',u:S.h.hu,h:S.h};
+  await store([...(S.h.hu===u0?[]:[hr]),...newer(l)],[...(r.h&&r.h.hu===S.h.hu?[]:[hr]),...newer(r)]);if(S.key!==k)return;S.off=false;S.wait=false;drainUp();drainDel();await settle();if(S.key===k&&$('#app'))repaint(n)}
+/* 초기화 표시는 다른 기기가 알 때까지 두었다가 45일 뒤에 치운다 */
+function prune(){const old=[...S.recs.values()].filter(r=>r.rz&&r.u<Date.now()-45*864e5).map(r=>r.id);if(!old.length)return;for(const i of old)S.recs.delete(i);try{L.del(old).catch(()=>{});if(R.db&&R.ready&&!R.git){const db=R.db;R.q=R.q.catch(()=>{}).then(async()=>{for(const i of old)await db.doc('vault/'+i).delete()}).catch(()=>{})}}catch(e){}}
+/* 예전 형식에서 옮겨 오는 일. 온라인 글을 합친 뒤에 해야 다른 기기에서 고친 글을 덮어쓰지 않는다 */
+async function settle(){if(!S.key)return;if(!S.st.has(DEV)){const m={};for(const k in stats)if(stats[k]&&stats[k].n>0&&S.maps.ooc.has(k))m[k]={n:stats[k].n,t:stats[k].t||0,d:{}};if(Object.keys(m).length){S.st.set(DEV,m);stDirty=true;await flushSt();draw()}}
+  let ch=0;for(const[id,d]of[...S.maps.ooc])if(d.tv!==2&&!lk(d).t&&!d.ai){await save(id,{...d,tags:tagsOf(d.body,1),tv:2});ch=1}if(ch){draw();detail()}}
 const pickHeader=()=>{if(!S.src.length)return null;const id=S.src[0].h.id;return S.src.filter(x=>x.h.id===id).map(x=>x.h).sort((a,b)=>b.hu-a.hu)[0]};
-async function enter(pass,then){let raw;try{raw=await unwrap(pass,S.h)}catch(e){throw{pw:1}}S.key=await importDek(raw);Object.assign(S,{recs:new Map,maps:{ooc:new Map,log:new Map,pair:new Map},st:new Map,set:{}});
+async function enter(pass,then,late,raw){if(!raw)try{raw=await unwrap(pass,S.h)}catch(e){throw{pw:1}}S.key=await importDek(raw);Object.assign(S,{recs:new Map,maps:{ooc:new Map,log:new Map,pair:new Map},st:new Map,set:{}});
   for(const s of S.src)if(s.h.id===S.h.id){await absorb(s.items);if(s.blobs)await takeBlobs(s)}
-  /* 초기화 표시는 다른 기기가 알 때까지 두었다가 45일 뒤에 치운다 */
-  const old=[...S.recs.values()].filter(r=>r.rz&&r.u<Date.now()-45*864e5).map(r=>r.id);for(const i of old)S.recs.delete(i);
-  const hr={id:'header',u:S.h.hu,h:S.h};
-  const okL=await store([hr,...newer(S.local?.h?.id===S.h.id?S.local:null)],[...(S.remote?.h?.hu===S.h.hu?[]:[hr]),...newer(S.remote)]);
-  if(old.length)try{L.del(old).catch(()=>{});if(R.db&&R.ready&&!R.git){const db=R.db;R.q=R.q.catch(()=>{}).then(async()=>{for(const i of old)await db.doc('vault/'+i).delete()}).catch(()=>{})}}catch(e){}
+  if(!late)prune();const hr={id:'header',u:S.h.hu,h:S.h};
+  const okL=await store([hr,...newer(S.local?.h?.id===S.h.id?S.local:null)],late?[]:[...(S.remote?.h?.hu===S.h.hu?[]:[hr]),...newer(S.remote)]);
   S.foreign=null;for(const s of S.src)if(s.h.id!==S.h.id){try{const c=await addForeign(s,pass);if(c.add+c.upd)toast(merged(c))}catch(e){S.foreign=s}}
   /* 파일에 들어 있던 내용을 이 기기에 다 옮겼으면 그 사본은 메모리에서 비운다 */
   if(okL&&L.db&&B.db&&!EB.size&&S.emb&&S.emb.h.id===S.h.id)$('#vault').textContent='null';S.src=[];S.local=S.remote=S.emb=null;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  active=Date.now();await tidyLogs();await unstash();main();if(then)await then();else await ghStart();await aiStart();drainUp();drainDel();
-  if(!S.st.has(DEV)){const m={};for(const k in stats)if(stats[k]&&stats[k].n>0&&S.maps.ooc.has(k))m[k]={n:stats[k].n,t:stats[k].t||0,d:{}};if(Object.keys(m).length){S.st.set(DEV,m);stDirty=true;await flushSt();draw()}}
-  let ch=0;for(const[id,d]of[...S.maps.ooc])if(d.tv!==2&&!lk(d).t&&!d.ai){await save(id,{...d,tags:tagsOf(d.body,1),tv:2});ch=1}if(ch){draw();detail()}}
-async function create(pass){const raw=rnd(32);S.h=await wrap(pass,raw,uid());S.key=await importDek(raw);const hr={id:'header',u:S.h.hu,h:S.h};await store([hr]);active=Date.now();main();pref('gh',null);pref('ai',null)}
+  active=Date.now();await tidyLogs();await unstash();main();if(then)await then();else await ghStart();await aiStart();drainUp();drainDel();if(!late)await settle()}
+async function create(pass){if(IN_CLAUDE&&pre)await pre.rem.catch(()=>{});const raw=rnd(32);S.h=await wrap(pass,raw,uid());S.key=await importDek(raw);const hr={id:'header',u:S.h.hu,h:S.h};await store([hr]);active=Date.now();main();pref('gh',null);pref('ai',null)}
 let syncing=false;
-async function resync(){if(!S.key||syncing)return;syncing=true;let n=0;const k=S.key;try{const l=await L.load();if(l.h&&l.h.id===S.h.id){if(l.h.hu>S.h.hu)S.h=l.h;n+=await absorb(l.items)}
+async function resync(){if(!S.key||syncing||S.wait)return;syncing=true;let n=0;const k=S.key;try{const l=await L.load();if(l.h&&l.h.id===S.h.id){if(l.h.hu>S.h.hu)S.h=l.h;n+=await absorb(l.items)}
   /* 온라인은 하루 전부터 바뀐 것만 다시 읽는다. 전체는 비밀번호로 열 때 읽는다 */
   if(R.git)n+=await R.run()||0;else if(R.db){const from=S.off||!R.ready?0:Math.max(0,...[...S.recs.values()].map(x=>x.u))-864e5,r=await R.load(from);if(!r.h||r.h.id===S.h.id){if(r.h&&r.h.hu>S.h.hu)S.h=r.h;n+=await absorb(r.items);if(S.key===k){await store(newer(l),newer(r).filter(x=>x.u>from));S.off=false;drainUp();drainDel()}}}}catch(e){if(R.db)S.off=true}finally{syncing=false}
   if(S.key===k&&$('#app'))repaint(n)}
@@ -682,7 +723,7 @@ async function lock(){if(!S.key||S.locking)return;S.locking=true;flushBody();tra
   for(let i=0;i<4&&jobs.size;i++)await Promise.race([Promise.allSettled([...jobs]),new Promise(z=>setTimeout(z,1500))]);
   wipeState();boot()}
 function wipeState(){Git.stop();R=Cloud;if(!IN_CLAUDE)sample=null;
-  Object.assign(S,{key:null,recs:new Map,maps:{ooc:new Map,log:new Map,pair:new Map},view:'list',pid:null,open:null,home:false,qall:false,gall:false,flt:'all',pg:1,draft:null,saved:null,st:new Map,set:{},q:'',cat:'all',tags:new Set,sel:null,next:null,pick:null,warn:'',later:false,aiq:null,foreign:null,locking:false});gc.clear();for(const u of UC.values())URL.revokeObjectURL(u);UC.clear();UB.clear();PEND.clear();IM.clear();}
+  Object.assign(S,{key:null,recs:new Map,maps:{ooc:new Map,log:new Map,pair:new Map},view:'list',pid:null,open:null,home:false,qall:false,gall:false,flt:'all',pg:1,draft:null,saved:null,st:new Map,set:{},q:'',cat:'all',tags:new Set,sel:null,next:null,pick:null,wait:false,warn:'',later:false,aiq:null,foreign:null,locking:false});gc.clear();for(const u of UC.values())URL.revokeObjectURL(u);UC.clear();UB.clear();PEND.clear();IM.clear();}
 /* ---------- 쓰던 글: 저장하지 않은 글을 암호문으로 이 기기에만 둔다. 잠기거나 탭이 꺼져도 이어 쓸 수 있게 ---------- */
 const unsent=()=>{const f=S.view==='write'&&S.draft?.touched?S.draft:null,a=document.querySelector('dialog[data-draft]')?.text?.()||'',n=S.next?.t?.trim()?S.next:null;return f||a.trim()||n?{f,a,n}:null};
 let stashT=0,stashed=false;
@@ -714,11 +755,13 @@ const pw=(id,name,auto)=>h('label',{for:id},name,h('input',{id,type:'password',a
 async function boot(){
   if(!(window.crypto&&crypto.subtle))return $('#root').replaceChildren(h('div',{id:'gate'},h('p',{},'이 브라우저에서는 암호화를 쓸 수 없어요. github.io 같은 https 주소에 올려서 열거나 크롬에서 열어 주세요.')));
   $('#root').replaceChildren(h('div',{id:'gate'},h('p',{},'보관함을 불러오는 중…')));
-  document.documentElement.dataset.mode=S.mode;if(!L.db&&!L.mem)await L.open();if(!B.db&&!B.mem)await B.open();if(!R.db)await R.open();await sources();S.h=pickHeader();
+  document.documentElement.dataset.mode=S.mode;const p=await prep();S.src=[];S.local=S.remote=S.emb=null;S.off=false;S.h=p.lh||p.v&&p.v.h||null;
   if(IN_CLAUDE&&!dl)window.claude.use('downloads').then(x=>dl=x).catch(()=>{});
   if(IN_CLAUDE&&!sample)window.claude.use('sample').then(x=>{sample=x;if(S.key&&$('#app')){draw();if(!$('#detail').contains(document.activeElement))detail()}}).catch(()=>{});
-  S.void=null;if(OWN&&S.h&&!pref('gh')&&!S.src.some(x=>x.items.some(r=>!r.del&&r.id!=='settings'&&!isSt(r.id)))){S.void=S.h.id;S.h=null;S.src=[];S.local=S.emb=null}
-  if(S.h)return gate(er=>[pw('pw','비밀번호','current-password'),er,h('button',{cls:'go'},'열기'),S.off&&h('p',{cls:'small'},'온라인 저장소에 연결하지 못해 이 기기에 있는 내용만 열려요.')],async f=>{await enter(f.querySelector('#pw').value)});
+  S.void=null;if(OWN&&S.h&&!pref('gh')&&![...(await p.local).items,...(p.v?p.v.items:[])].some(r=>!r.del&&r.id!=='settings'&&!isSt(r.id))){S.void=S.h.id;S.h=null}
+  /* 이 기기에 아무것도 없을 때만 온라인을 기다린다 */
+  if(!S.h&&IN_CLAUDE){try{S.h=await p.head;if(!R.db)S.off=true}catch(e){S.off=true}}
+  if(S.h)return gate(er=>[pw('pw','비밀번호','current-password'),er,h('button',{cls:'go'},'열기')],async f=>{await openUp(f.querySelector('#pw').value,f.querySelector('button.go'))});
   if(S.off)return $('#root').replaceChildren(h('div',{id:'gate'},h('div',{cls:'row'},h('p',{},'온라인 저장소에 연결하지 못했어요.'),h('button',{cls:'go',onclick:boot},'다시 시도'))));
   return OWN?ghGate():newGate();
 }
@@ -742,6 +785,7 @@ function note(){const n=$('#note');if(!n)return;const last=pref('backup')||0,ch=
   if(R.git&&R.err)ms.push([ghWhy(isNaN(R.err)?R.err:+R.err)+' 지금은 이 기기에만 저장돼요.','저장소 설정',ghDlg]);
   if(R.git&&R.pause)ms.push(['깃허브가 잠시 쉬어 달라고 해서 '+Math.max(1,Math.ceil((R.pause-Date.now())/6e4))+'분쯤 뒤에 이어서 올려요. 글과 그림은 이 기기에 있어요.']);
   if(S.off)ms.push([R.git?'깃허브에 연결되지 않아 이 기기에만 저장하고 있어요.':'온라인 저장소에 연결되지 않아 이 기기에만 저장하고 있어요.','다시 연결',resync]);
+  if(S.wait)ms.push(['온라인에 있는 새 글을 확인하는 중이에요. 글은 바로 볼 수 있어요.']);
   if(S.foreign)ms.push(['이 파일에 든 보관함은 비밀번호가 달라요.','불러오기',()=>importDlg(S.foreign)]);
   if(S.saved)ms.push(['저장하지 않고 쓰던 글이 남아 있어요.','이어 쓰기',resume,'지우기',()=>{S.saved=null;stashSoon();note()}]);
   {const u=S.saved||S.later?0:uncl().length;if(u)ms.push(['전에 넣은 그림 '+u+'장에 파일 속 정보가 남아 있을 수 있어요.','지우기',cleanOldDlg,'나중에',()=>{S.later=true;note()}])}
@@ -768,7 +812,7 @@ const swap=t=>{const one=(t,k,nm)=>{if(!nm)return t;const c=nm.charCodeAt(nm.len
 async function copyItem(id){const d=S.it.get(id);if(!await copy(swap(d.body)))return false;countCopy(id);return true}
 const since=()=>{const d=new Date;if(S.per==='week'){d.setDate(d.getDate()-6);return day(d)}return S.per==='month'?day(d).slice(0,8)+'01':''};
 const HY=new WeakMap,hay=(d,f)=>{let t=HY.get(d);if(t===undefined)HY.set(d,t=f(d).toLowerCase());return t};
-const hayO=d=>[d.title,d.desc,d.body,d.group,d.memo,(d.tags||[]).join(' ')].join('\n'),hayL=d=>[d.title,d.group||'',plain(d.body),...(d.oocs||[]).map(x=>x.t)].join('\n');
+const hayO=d=>[d.title,d.desc,d.body,d.group,d.memo,(d.tags||[]).join(' ')].join('\n'),hayL=d=>[d.title,d.group||'',plain(d.body),...(d.oocs||[]).map(x=>x.t),...(d.cm||[]).map(x=>x.t)].join('\n');
 function units(){const q=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean),g=new Map,out=[];
   for(const[id,d]of S.it){if(S.cat==='trash'?!d.trash:d.trash)continue;if(d.group&&S.cat!=='trash'){let u=g.get(d.group);if(!u){u={ids:[],group:d.group};g.set(d.group,u);out.push(u)}u.ids.push(id)}else out.push({ids:[id]})}
   for(const u of out){u.ids.sort((a,b)=>(S.it.get(a).n||0)-(S.it.get(b).n||0));const ds=u.ids.map(i=>S.it.get(i));u.d=ds[0];u.at=Math.max(...ds.map(d=>d.at));const sc=S.cat==='rank'?since():'';u.n=Math.max(...u.ids.map(i=>used(i,sc)));u.t=Math.max(...u.ids.map(usedAt));u.fav=ds.some(d=>d.fav);
@@ -792,7 +836,7 @@ function list(){const box=$('#listbox');if(!box)return;const y=box.scrollTop;con
     S.cat==='trash'&&us.length?armed('모두 완전히 삭제',async()=>{await purge(us.flatMap(u=>u.ids));S.sel=null;draw();detail()}):!rank&&h('button',{cls:'bare',onclick:nameDlg},names?'이름: '+names:'이름 바꿔 복사'),
     !rank&&S.cat!=='trash'&&!S.pick&&S.it.size>1&&h('button',{id:'pick',cls:'bare',onclick:()=>{S.pick=[];list();$('#listbox').scrollTop=0}},'합치기'),
     !rank&&h('select',{id:'sort','aria-label':'정렬',onchange:e=>{pref('sort',e.target.value);list()}},[['new','최근 넣은 순'],['last','최근 복사한 순'],['use','많이 쓴 순'],['name','이름순']].map(([v,t])=>h('option',{value:v,selected:(pref('sort')||'new')===v},t)))),
-    ...us.slice(0,S.show).map(cardOf),us.length>S.show&&h('button',{onclick:()=>{S.show+=100;list()}},'더 보기'),!us.length&&h('p',{cls:'small'},S.q?'찾는 글이 없어요.':rank?(S.per==='all'?'아직 복사한 글이 없어요. 복사 버튼을 누르면 여기에 순위가 생겨요.':'이 기간에 복사한 글이 없어요.'):'여기에 맞는 글이 없어요.')].filter(Boolean));box.scrollTop=y}
+    ...us.slice(0,S.show).map(cardOf),us.length>S.show&&h('button',{onclick:()=>{S.show+=100;list()}},'더 보기'),!us.length&&h('p',{cls:'small'},S.q?'찾는 글이 없어요.':rank?(S.per==='all'?'아직 복사한 글이 없어요. 복사 버튼을 누르면 여기에 순위가 생겨요.':'이 기간에 복사한 글이 없어요.'):'여기에 맞는 글이 없어요.')].filter(Boolean));if(y)box.scrollTop=y}
 /* ---------- 나뉜 글 합치기 / 연계로 묶기 ---------- */
 async function applyAll(ch,msg,then){const old=new Map([...ch.keys()].map(i=>[i,S.it.get(i)]));for(const[i,d]of ch)await save(i,d);S.pick=null;then&&then();draw();detail();
   toast(msg,'되돌리기',async()=>{for(const[i,d]of old)await save(i,d);if(!S.it.get(S.sel)||S.it.get(S.sel).trash)S.sel=[...old.keys()][0];draw();detail()})}
@@ -964,13 +1008,13 @@ function homeView(){const pid=S.pid,d=S.maps.pair.get(pid),sec=b=>{const L=posts
       b==='gal'||b==='pic'?L.length?h('div',{cls:'gal'},L.slice(0,8).map(([id,x])=>h('button',{'aria-label':ptitle(x)+' 크게 보기',onclick:()=>goPost(id)},x.th?h('img',{src:x.th,alt:''}):pic(toks(x.body)[0]),b==='pic'&&tk(x).length>1&&h('span',{cls:'ct'},tk(x).length+'장'),b==='pic'&&h('span',{cls:'cap'},ptitle(x))))):h('p',{cls:'small',style:'padding:10px 4px'},b==='pic'?'아직 그림이 없어요.':'아직 그림이 없어요. 이 화면에 끌어다 놓거나 붙여넣으면 들어가요.'):L.length?L.slice(0,5).map(([id,x])=>h('button',{cls:'ln',onclick:()=>goPost(id)},h('span',{},(x.hrt?'♥ ':'')+ptitle(x)),h('span',{},pday(x)))):h('p',{cls:'small',style:'padding:10px 4px'},'아직 글이 없어요.'))};
   return h('div',{cls:'hm'},crumb(d.name),banner(d,1),h('div',{cls:'who'},[0,1].map(k=>h('div',{cls:'p1'},pf(d,k),who(d,k)))),h('div',{cls:'mid'},h('h2',{},d.name),ddBox(d),d.intro&&h('p',{},d.intro),h('div',{cls:'row'},h('button',{id:'h-dd',onclick:()=>ddayDlg(pid)},(d.dd||[]).length?'디데이 고치기':'디데이 넣기'),h('button',{id:'h-edit',onclick:()=>decorate(pid)},'꾸미기'),h('button',{id:'h-man',onclick:()=>pairDlg(pid)},'이름·순서·삭제'))),tabsRow(),h('div',{style:'display:grid;gap:26px;padding-top:20px'},(d.ob||[]).length?[sec('log'),h('div',{cls:'two2'},bds(pid).filter(([b])=>isO(b)).map(([b])=>sec(b)))]:h('div',{cls:'two2'},sec('ooc'),sec('log')),sec('pic'),sec('gal')))}
 /* 헤더와 프사: 사진을 고르고, 끌어서 위치를, 막대로 크기를 맞춘다 */
-function decorate(pid){const d=S.maps.pair.get(pid),cl=o=>o&&o.i?{x:50,y:50,z:1,...o}:{i:null,x:50,y:50,z:1},hd=cl(d.hd),ps=[cl(d.pf?.[0]),cl(d.pf?.[1])],nm=[0,1].map(k=>h('input',{id:'e-n'+k,value:d.pf?.[k]?.n||'',placeholder:halves(d.name)[k]||(k?'오른쪽 이름':'왼쪽 이름'),maxlength:30})),intro=h('textarea',{id:'e-in',rows:3,value:d.intro||'',maxlength:500,placeholder:'한 줄 소개나 관계, 키워드'});let dirty=false;const slots=[];
+function decorate(pid,pick){const d=S.maps.pair.get(pid),cl=o=>o&&o.i?{x:50,y:50,z:1,...o}:{i:null,x:50,y:50,z:1},hd=cl(d.hd),ps=[cl(d.pf?.[0]),cl(d.pf?.[1])],nm=[0,1].map(k=>h('input',{id:'e-n'+k,value:d.pf?.[k]?.n||'',placeholder:halves(d.name)[k]||(k?'오른쪽 이름':'왼쪽 이름'),maxlength:30})),intro=h('textarea',{id:'e-in',rows:3,value:d.intro||'',maxlength:500,placeholder:'한 줄 소개나 관계, 키워드'});let dirty=false;const slots=[];if(pick)Object.assign([hd,...ps][pick.k],{i:pick.i,x:50,y:50,z:1});
   const slot=(o,cls,lb,max,id)=>{const box=h('div',{cls:cls+' cr'}),z=h('input',{type:'range',id:id+'-z','aria-label':lb+' 크기',min:1,max:3,step:.02,value:o.z,oninput:()=>{o.z=+z.value;im&&place(im,o);dirty=true}}),f=h('input',{type:'file',id,accept:'image/*',hidden:true,onchange:()=>{const x=f.files[0];f.value='';if(x)put(x)}}),put=async x=>{toast('그림을 준비하는 중이에요…');try{const i=await prepImage(x,max);if(!box.isConnected)return false;Object.assign(o,{i,x:50,y:50,z:1});z.value=1;dirty=true;dr();toast(stillMsg()||'끌어서 위치를 맞추세요');return true}catch(e){toast('넣을 수 없는 그림이에요 (JPG, PNG, WEBP, GIF만 돼요)');return false}};let im=null,p=null;
     const out=h('button',{type:'button',onclick:()=>{Object.assign(o,{i:null,x:50,y:50,z:1});dirty=true;dr()}},'빼기'),dr=()=>{im=o.i?place(pic(o.i),o):null;box.classList.toggle('has',!!im);box.replaceChildren(im||h('span',{},touchy()?'사진 없음':'여기로 끌어다 놓기'));z.parentNode&&(z.parentNode.hidden=!im);out.hidden=!im};
     box.addEventListener('pointerdown',e=>{if(!im)return;p=[e.clientX,e.clientY,o.x,o.y];box.setPointerCapture(e.pointerId)});box.addEventListener('pointermove',e=>{if(!p||!im)return;const b=box.getBoundingClientRect(),r=(im.naturalWidth||1)/(im.naturalHeight||1),c=b.width/b.height,oh=Math.max(.0001,(r>c?1:c/r)*o.z-1)*b.height,ox=Math.max(.0001,(r>c?r/c:1)*o.z-1)*b.width,k=v=>Math.round(Math.min(100,Math.max(0,v))*10)/10;if(ox>1)o.x=k(p[2]-(e.clientX-p[0])/ox*100);if(oh>1)o.y=k(p[3]-(e.clientY-p[1])/oh*100);place(im,o);dirty=true});for(const ev of['pointerup','pointercancel'])box.addEventListener(ev,()=>p=null);
     const el=h('div',{cls:'ed'},h('b',{},lb),box,h('label',{cls:'zl'},'크기',z),h('div',{cls:'row'},h('button',{type:'button',onclick:()=>f.click()},'사진 고르기'),out,f));dr();slots.push({box,put,free:()=>!o.i});return el};
   const m=modal('페어 꾸미기',[!touchy()&&h('p',{cls:'small'},'그림을 넣을 자리로 끌어다 놓으세요. 복사한 그림은 자리에 마우스를 올리고 '+pasteKey+'로 붙여넣어도 돼요.'),slot(hd,'hd1','헤더',1600,'e-hd'),h('div',{cls:'ed2'},[0,1].map(k=>h('div',{cls:'ed'},slot(ps[k],'pf',k?'오른쪽 프사':'왼쪽 프사',600,'e-p'+k),h('label',{for:'e-n'+k},'이름',nm[k])))),h('label',{for:'e-in'},'소개',intro)],h('button',{id:'e-go',cls:'go',onclick:async e=>{e.target.disabled=true;const old=S.maps.pair.get(pid),keep=o=>o.i?{i:o.i,x:o.x,y:o.y,z:o.z}:null;
-    const ht=!hd.i?'':hd.i===old.hd?.i&&old.ht?old.ht:await thumbOf(hd.i);await save(pid,{...old,hd:keep(hd),ht,pf:ps.map((o,k)=>({...(keep(o)||{}),n:nm[k].value.trim()})),intro:intro.value.trim()});await dropImgs(old);dirty=false;m.close();draw();toast('저장했어요')}},'저장'));
+    const ht=!hd.i?'':hd.i===old.hd?.i&&old.ht?old.ht:(await imgUrl(hd.i),await thumbOf(hd.i));await save(pid,{...old,hd:keep(hd),ht,pf:ps.map((o,k)=>({...(keep(o)||{}),n:nm[k].value.trim()})),intro:intro.value.trim()});await dropImgs(old);dirty=false;m.close();draw();toast('저장했어요')}},'저장'));
   /* 끌어온 그림은 가장 가까운 자리에 들어간다. 여러 장이면 나머지는 빈 자리에 차례로 넣는다 */
   let over=null;const near=e=>slots.map(q=>{const b=q.box.getBoundingClientRect(),dx=Math.max(b.left-e.clientX,0,e.clientX-b.right),dy=Math.max(b.top-e.clientY,0,e.clientY-b.bottom);return[Math.hypot(dx,dy),q]}).sort((a,b)=>a[0]-b[0])[0][1],
     mark=q=>slots.forEach(x=>x.box.classList.toggle('drop',x===q)),has=e=>{const t=[...(e.dataTransfer?.types||[])];return!own&&(t.includes('Files')||t.includes('text/uri-list'))},
@@ -980,7 +1024,8 @@ function decorate(pid){const d=S.maps.pair.get(pid),cl=o=>o&&o.i?{x:50,y:50,z:1,
   m.addEventListener('drop',e=>{if(!has(e))return;e.preventDefault();e.stopPropagation();mark(null);fill(picsOf(e.dataTransfer),near(e))});
   m.addEventListener('pointermove',e=>{over=near(e)});
   const onP=e=>{const c=e.clipboardData;if(!m.isConnected||!c||![...c.files].some(asImg))return;if(typing()&&c.getData('text').trim())return;e.preventDefault();fill(picsOf(c),over||slots.find(q=>q.free())||slots[0])};document.addEventListener('paste',onP);m.addEventListener('close',()=>document.removeEventListener('paste',onP));
-  m.isDirty=()=>dirty||nm.some((x,k)=>x.value!==(d.pf?.[k]?.n||''))||intro.value!==(d.intro||'')}
+  m.isDirty=()=>dirty||nm.some((x,k)=>x.value!==(d.pf?.[k]?.n||''))||intro.value!==(d.intro||'');
+  if(pick){const b=slots[pick.k].box;b.scrollIntoView({block:'center'});b.classList.add('drop');setTimeout(()=>b.classList.remove('drop'),1600);toast('끌어서 위치를, 막대로 크기를 맞추고 저장을 누르세요')}return m}
 function treeDraw(){const t=$('#tree'),y=t.scrollTop,L=pairList(),T=tally();
   t.replaceChildren(h('button',{cls:'go',onclick:()=>pairDlg()},'+ 페어 만들기'),...L.map(([pid,d])=>{const on=S.open===pid;return h('div',{cls:'pr'},h('button',{cls:'pt','aria-expanded':String(on),'aria-current':String(S.pid===pid&&S.view==='home'),onclick:()=>{if(on&&(S.view==='home'||S.pid!==pid)){S.open=null;treeDraw()}else goPair(pid)}},duo(d),h('span',{},d.name)),
     on&&bds(pid).map(([b,nm])=>h('button',{cls:'bdn','aria-current':String(S.view!=='trash'&&S.view!=='home'&&S.pid===pid&&S.board===b),onclick:()=>goBoard(pid,b)},h('span',{},nm),h('span',{},T.n(pid,b)))))}),
@@ -1091,7 +1136,7 @@ function oocSlots(f,touch,getBody,setBody,sqz){const el=h('div',{});if(!f.oocs.l
       h('label',{cls:'ck'},h('input',{type:'checkbox',id:'w-arc',checked:f.arc,onchange:e=>{f.arc=e.target.checked;again()}}),'OOC 보관함에도 넣기'+(f.oocs.length>1?' (이어서 쓴 OOC는 연계 묶음으로)':''))));again()};
   draw();return{el,draw,save:async()=>{const L=real();if(!L.length)return[];const z=L.map(x=>({...x,t:sqz()?squeeze(x.t):x.t.trim()}));return(await toArchive(z,f.arc,f.arc&&z.length>1)).out}}}
 /* ---------- 갤러리: 그림 한 장이 글 하나 ---------- */
-function galItems(){const q=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean),L=posts(S.pid).filter(([,d])=>d.board==='gal'||S.gall).filter(([,d])=>(S.flt==='all'||(S.flt==='hrt'?d.hrt:d.r19))&&q.every(w=>(ptitle(d)+' '+pday(d)).toLowerCase().includes(w))).flatMap(([id,d])=>tk(d).map(img=>({id,d,img})));return sortPics(L)}
+function galItems(){const q=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean),L=posts(S.pid).filter(([,d])=>d.board==='gal'||S.gall).filter(([,d])=>(S.flt==='all'||(S.flt==='hrt'?d.hrt:d.r19))&&q.every(w=>(ptitle(d)+' '+pday(d)+' '+(d.cm||[]).map(c=>c.t).join(' ')).toLowerCase().includes(w))).flatMap(([id,d])=>tk(d).map(img=>({id,d,img})));return sortPics(L)}
 function sortPics(L){const srt=pref('gsort')||'new',by={old:(a,b)=>whenOf(a.d)-whenOf(b.d)||a.d.at-b.d.at,add:(a,b)=>b.d.at-a.d.at,name:(a,b)=>ptitle(a.d).localeCompare(ptitle(b.d),'ko',{numeric:true})}[srt]||((a,b)=>whenOf(b.d)-whenOf(a.d)||b.d.at-a.d.at);return L.sort(by)}
 function picItems(){const q=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean),L=posts(S.pid,'pic').filter(([,d])=>(S.flt==='all'||(S.flt==='hrt'?d.hrt:d.r19))&&q.every(w=>(hay(d,hayL)+' '+pday(d)).includes(w))).map(([id,d])=>({id,d,img:tk(d)[0]}));return sortPics(L)}
 const hashOf=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -1125,7 +1170,7 @@ const touchy=()=>matchMedia('(pointer:coarse)').matches,pasteKey=/Mac/.test(navi
 const zone=()=>h('div',{cls:'zone'},touchy()?h('div',{id:'g-zone',contenteditable:'true',inputmode:'none',role:'textbox','aria-label':'복사한 그림을 붙여넣는 칸','data-ph':'여기를 길게 눌러 복사한 그림을 붙여넣으세요',onbeforeinput:e=>e.preventDefault()}):h('span',{},'그림을 이 화면에 끌어다 놓거나, 복사한 뒤 '+pasteKey+'로 붙여넣으세요. 원본 화질로 보관하고 파일 속 정보는 지워요.'),
   !IN_CLAUDE&&navigator.clipboard?.read&&h('button',{id:'g-paste',onclick:async()=>{const pid=S.pid;let fs=[];try{for(const it of await navigator.clipboard.read()){const t=it.types.find(x=>/^image\//.test(x));if(t)fs.push(new File([await it.getType(t)],'그림',{type:t}))}}catch(e){return toast(touchy()?'옆 칸을 길게 눌러 붙여넣어 주세요':pasteKey+'를 눌러 붙여넣어 주세요')}fs.length?intake(fs,pid):toast('복사한 그림이 없어요')}},'복사한 그림 붙여넣기'));
 function galView(bd){const pc=bd==='pic',srt=pref('gsort')||'new',grp=pref('ggrp')||'day',timed=srt==='new'||srt==='old',L=pc?picItems():galItems(),pn=Math.max(1,Math.ceil(L.length/GPER));S.pg=Math.min(S.pg,pn);const go=p=>()=>{S.pg=p;lgPage(1)},f=h('input',{type:'file',id:'g-file',accept:'image/*',multiple:true,hidden:true,onchange:async()=>{const x=[...f.files];f.value='';if(x.length)await intake(x,S.pid)}});
-  const tile=(x,i)=>h('button',{'aria-label':ptitle(x.d)+', '+loc(whenOf(x.d)).replace('T',' ')+', 크게 보기',onclick:()=>pc?goPost(x.id):viewer(i)},x.d.th&&x.img===tk(x.d)[0]?h('img',{src:x.d.th,alt:'',loading:'lazy'}):pic(x.img),(x.d.hrt||x.d.r19)&&h('span',{cls:'mk'},(x.d.hrt?'♥':'')+(x.d.r19?'🔞':'')),pc&&tk(x.d).length>1&&h('span',{cls:'ct'},tk(x.d).length+'장'),(x.d.title||x.d.board!=='gal')&&h('span',{cls:'cap'},ptitle(x.d)));
+  const tile=(x,i)=>h('button',{'aria-label':ptitle(x.d)+', '+loc(whenOf(x.d)).replace('T',' ')+', 크게 보기',onclick:()=>pc?goPost(x.id):viewer(i)},x.d.th&&x.img===tk(x.d)[0]?h('img',{src:x.d.th,alt:'',loading:'lazy'}):pic(x.img),(x.d.hrt||x.d.r19||cmOf(x.d,!pc&&x.img).length>0)&&h('span',{cls:'mk'},(x.d.hrt?'♥':'')+(x.d.r19?'🔞':'')+(cmOf(x.d,!pc&&x.img).length?'💬'+cmOf(x.d,!pc&&x.img).length:'')),pc&&tk(x.d).length>1&&h('span',{cls:'ct'},tk(x.d).length+'장'),(x.d.title||x.d.board!=='gal')&&h('span',{cls:'cap'},ptitle(x.d)));
   const tiles=()=>{const a=(S.pg-1)*GPER,P=L.slice(a,a+GPER);if(!timed||grp==='no')return h('div',{cls:'gal'},P.map((x,i)=>tile(x,a+i)));
     const key=x=>day(whenOf(x.d)).slice(0,grp==='month'?7:10),n=new Map,out=[];for(const x of L)n.set(key(x),(n.get(key(x))||0)+1);let k0='',box;P.forEach((x,i)=>{const k=key(x);if(k!==k0){k0=k;box=h('div',{cls:'gal'});out.push(h('h3',{cls:'gd'},gHead(whenOf(x.d),grp),h('small',{},n.get(k)+(pc?'개':'장')+(!i&&a&&key(L[a-1])===k?' (앞쪽에서 이어짐)':''))),box)}box.append(tile(x,a+i))});return out};
   return[crumb(pcr(S.pid),BD[bd]),h('h2',{},pname(S.pid)),tabsRow(),
@@ -1133,13 +1178,25 @@ function galView(bd){const pc=bd==='pic',srt=pref('gsort')||'new',grp=pref('ggrp
     !S.q&&zone(),L.length?tiles():h('div',{cls:'none',style:'border-top:1.5px solid var(--ink)'},h('p',{},S.q?'찾는 그림이 없어요.':S.flt!=='all'?'표시한 그림이 없어요.':pc?'여러 장을 글 하나로 묶어서 원본 화질로 보관하는 곳이에요.':'아직 그림이 없어요. 여러 장을 한꺼번에 넣을 수 있어요.'),!S.q&&S.flt==='all'&&h('button',{cls:'go',onclick:()=>f.click()},pc?'그림 넣기':'그림 올리기')),
     S.q&&h('button',{style:'margin-top:12px',onclick:()=>{S.qall=true;S.pg=1;lgPage(1)}},'모든 페어에서 찾기'),
     pn>1&&h('nav',{cls:'pages','aria-label':'페이지'},h('button',{disabled:S.pg===1,'aria-label':'이전 페이지',onclick:go(S.pg-1)},'‹'),Array.from({length:pn},(_,i)=>i+1).filter(p=>p===1||p===pn||Math.abs(p-S.pg)<3).map((p,i,a)=>[i&&p-a[i-1]>1?h('span',{style:'align-self:center'},'…'):null,h('button',{'aria-current':String(p===S.pg),onclick:go(p)},p)]),h('button',{disabled:S.pg===pn,'aria-label':'다음 페이지',onclick:go(S.pg+1)},'›'))]}
-function viewer(at,own){let L=own||galItems(),i=at;const st=h('div',{cls:'st'}),bar=h('div',{cls:'bar'}),d=h('dialog',{cls:'gv','aria-label':'그림 보기'},h('div',{},st,bar));
-  const set=async p=>{const x=L[i];await save(x.id,{...S.maps.log.get(x.id),...p});L[i]={...x,d:S.maps.log.get(x.id)};for(let k=0;k<L.length;k++)if(L[k].id===x.id)L[k]={...L[k],d:L[i].d};draw()};
+const cmOf=(d,g)=>(d.cm||[]).filter(c=>!c.g||!g||c.g===g);
+function viewer(at,own){let L=own||galItems(),i=at,edit=null;const st=h('div',{cls:'st'}),bar=h('div',{cls:'bar'}),sd=h('aside',{cls:'sd','aria-label':'코멘트와 지정'}),box=h('div',{},st,sd,bar),d=h('dialog',{cls:'gv','aria-label':'그림 보기'},box),wide=matchMedia('(min-width:900px)').matches;
+  let open=wide&&pref('gvp')!==0;
+  const setOf=async(x,p)=>{await save(x.id,{...S.maps.log.get(x.id),...p});const n=S.maps.log.get(x.id);for(let k=0;k<L.length;k++)if(L[k].id===x.id)L[k]={...L[k],d:n};draw()},set=p=>setOf(L[i],p);
+  /* 옆 칸: 헤더·프사로 지정, 코멘트. 적던 코멘트는 그림을 넘겨도 남는다 */
+  const memo=new Map,half=()=>{const x=L[i],n=cmOf(x.d,x.img).length,b=$('#v-side');if(b){b.textContent='코멘트·지정'+(n?' '+n:'');b.setAttribute('aria-expanded',String(open))}};
+  function panel(){box.classList.toggle('on',open);sd.hidden=!open;half();if(!open)return;const x=L[i],P=S.maps.pair.get(x.d.pid),key=x.id+x.img,C=cmOf(x.d,x.img),all=()=>S.maps.log.get(x.id).cm||[],sub=(e,go)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&!touchy()){e.preventDefault();go()}};
+    const ta=h('textarea',{id:'v-cm',rows:2,maxlength:2000,'aria-label':'코멘트',placeholder:'코멘트를 적어 주세요',value:memo.get(key)||'',oninput:()=>memo.set(key,ta.value),onkeydown:e=>sub(e,add)}),add=async()=>{const t=ta.value.trim();if(!t)return ta.focus();memo.delete(key);ta.value='';await setOf(x,{cm:[...all(),{i:uid(),t,at:Date.now(),g:x.img}]});if(d.isConnected&&L[i]&&L[i].id===x.id){panel();$('#v-cm')?.focus({preventScroll:true})}};
+    const as=[[0,'헤더로 지정','헤더로 쓰는 중',P?.hd?.i],...[0,1].map(k=>[k+1,(k?'오른쪽':'왼쪽')+' 프사로 지정'+(P&&who(P,k)?' ('+who(P,k)+')':''),(k?'오른쪽':'왼쪽')+' 프사로 쓰는 중',P?.pf?.[k]?.i])];
+    sd.replaceChildren(...[P&&h('h3',{},'이 그림을'),P&&h('div',{cls:'as'},as.map(([k,a,b,now])=>h('button',{id:'v-as'+k,'aria-pressed':String(now===x.img),onclick:()=>{const m=decorate(x.d.pid,{k,i:x.img});m.addEventListener('close',()=>{if(d.isConnected)panel()})}},now===x.img?'✓ '+b:a))),
+      h('h3',{},'코멘트',C.length>0&&h('small',{},C.length)),...C.map(c=>{const out=async()=>{const old=all();await setOf(x,{cm:old.filter(y=>y.i!==c.i)});if(d.isConnected)panel();toast('코멘트를 지웠어요','되돌리기',async()=>{const now=S.maps.log.get(x.id);if(!now)return;await setOf(x,{cm:[...(now.cm||[]),c].sort((a,b)=>a.at-b.at)});if(d.isConnected)panel()})};
+        if(edit===c.i){const t=h('textarea',{id:'v-ce',rows:3,maxlength:2000,'aria-label':'코멘트 고치기',value:c.t,onkeydown:e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();edit=null;panel()}else sub(e,ok)}}),ok=async()=>{const v=t.value.trim();if(!v)return t.focus();edit=null;await setOf(x,{cm:all().map(y=>y.i===c.i?{...y,t:v}:y)});if(d.isConnected)panel()};setTimeout(()=>t.isConnected&&t.focus(),0);return h('div',{cls:'cm'},t,h('div',{cls:'row'},h('button',{id:'v-ok',onclick:ok},'저장'),h('button',{onclick:()=>{edit=null;panel()}},'취소')))}
+        return h('div',{cls:'cm'},h('p',{},c.t),h('div',{cls:'row'},h('small',{},loc(c.at).replace('T',' ')),h('button',{cls:'bare','aria-label':'코멘트 고치기',onclick:()=>{edit=c.i;panel()}},'고치기'),h('button',{cls:'bare','aria-label':'코멘트 지우기',onclick:out},'지우기')))}),
+      ta,h('button',{id:'v-cgo',onclick:add},'남기기')].filter(Boolean))}
   const show=k=>{if(!L.length)return d.close();i=(k+L.length)%L.length;const x=L[i],e=x.d,g=e.board==='gal',im=pic(x.img);st.replaceChildren(im);if(e.og?.[x.img]?.mv)origOf(e,x.img).then(q=>{if(q&&q.ok&&im.isConnected){const u=URL.createObjectURL(q.b);im.src=u;im.onload=()=>URL.revokeObjectURL(u)}});const tg=(key,a,b,lb)=>h('button',{'aria-pressed':String(!!e[key]),'aria-label':lb,onclick:async()=>{await set({[key]:!e[key]});show(i)}},e[key]?a:b);
-    bar.replaceChildren(...[h('button',{id:'v-prev','aria-label':'이전 그림',onclick:()=>show(i-1)},'‹'),h('span',{},i+1+' / '+L.length),h('button',{id:'v-next','aria-label':'다음 그림',onclick:()=>show(i+1)},'›'),S.view==='post'&&S.sel===x.id?null:g?h('input',{id:'v-cap',value:e.title||'','aria-label':'그림 제목이나 메모',placeholder:'제목이나 메모',onchange:ev=>set({title:ev.target.value.trim()})}):h('button',{onclick:()=>{d.close();goPost(x.id)}},'글 보기: '+ptitle(e).slice(0,20)),g?h('input',{id:'v-when',type:'datetime-local','aria-label':'그림 시간',max:'9999-12-31T23:59',value:loc(whenOf(e)),onchange:async ev=>{const t=ev.target.value?new Date(ev.target.value).getTime():0;await set({when:t||0,date:''});if(!t)show(i)}}):h('span',{},pday(e)),e.og&&h('span',{},origInfo(e,x.img)),g&&tg('hrt','♥','♡','하트'),g&&tg('r19','🔞 표시됨','🔞','성인 표시'),
+    bar.replaceChildren(...[h('button',{id:'v-prev','aria-label':'이전 그림',onclick:()=>show(i-1)},'‹'),h('span',{},i+1+' / '+L.length),h('button',{id:'v-next','aria-label':'다음 그림',onclick:()=>show(i+1)},'›'),S.view==='post'&&S.sel===x.id?null:g?h('input',{id:'v-cap',value:e.title||'','aria-label':'그림 제목이나 메모',placeholder:'제목이나 메모',onchange:ev=>set({title:ev.target.value.trim()})}):h('button',{onclick:()=>{d.close();goPost(x.id)}},'글 보기: '+ptitle(e).slice(0,20)),g?h('input',{id:'v-when',type:'datetime-local','aria-label':'그림 시간',max:'9999-12-31T23:59',value:loc(whenOf(e)),onchange:async ev=>{const t=ev.target.value?new Date(ev.target.value).getTime():0;await set({when:t||0,date:''});if(!t)show(i)}}):h('span',{},pday(e)),e.og&&h('span',{},origInfo(e,x.img)),h('button',{id:'v-side',onclick:()=>{open=!open;if(wide)pref('gvp',open?1:0);panel();if(open)sd.scrollTop=0}},'코멘트·지정'),g&&tg('hrt','♥','♡','하트'),g&&tg('r19','🔞 표시됨','🔞','성인 표시'),
       e.og?.[x.img]?h('button',{onclick:()=>saveOrig(e,x.img,tk(e).indexOf(x.img))},'원본 저장'):h('button',{onclick:async()=>{if(!await imgUrl(x.img))return toast('이 기기에 없는 그림이에요');const b=UB.get(x.img);if(await saveFile((e.title||'그림').replace(/[^\p{L}\p{N} ._-]/gu,'').slice(0,60)+'-'+(i+1)+'.'+({'image/png':'png','image/webp':'webp','image/gif':'gif'}[b.type]||'jpg'),b)&&!IN_CLAUDE)toast('그림을 저장했어요')}},'파일로 저장'),
-      g&&h('button',{id:'v-del',onclick:async()=>{const id=x.id;await save(id,{...S.maps.log.get(id),trash:Date.now()});L=L.filter(z=>z.id!==id);draw();note();if(L.length)show(Math.min(i,L.length-1));else d.close();toast('휴지통으로 옮겼어요','되돌리기',async()=>{await revive(id)})}},'삭제'),h('button',{onclick:()=>d.close()},'닫기')].filter(Boolean))};
-  d.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});let x0=null;st.addEventListener('touchstart',e=>x0=e.touches.length===1?e.touches[0].clientX:null,{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const k=e.changedTouches[0].clientX-x0;if(Math.abs(k)>50)show(i+(k<0?1:-1));x0=null});
+      g&&h('button',{id:'v-del',onclick:async()=>{const id=x.id;await save(id,{...S.maps.log.get(id),trash:Date.now()});L=L.filter(z=>z.id!==id);draw();note();if(L.length)show(Math.min(i,L.length-1));else d.close();toast('휴지통으로 옮겼어요','되돌리기',async()=>{await revive(id)})}},'삭제'),h('button',{onclick:()=>d.close()},'닫기')].filter(Boolean));if(edit&&!cmOf(e,x.img).some(c=>c.i===edit))edit=null;panel()};
+  d.addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});let x0=null;st.addEventListener('touchstart',e=>x0=e.touches.length===1?e.touches[0].clientX:null,{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const k=e.changedTouches[0].clientX-x0;if(Math.abs(k)>50)show(i+(k<0?1:-1));x0=null});
   d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();show(i)}
 /* 페어 안이면 어느 화면에서든 그림을 넣으면 그 페어 갤러리로 간다. 글쓰기 중이면 본문에 들어간다 */
 const galPid=()=>LOG()&&S.key&&S.pid&&S.maps.pair.has(S.pid)&&!S.qall&&S.view!=='write'&&S.view!=='trash'&&!document.querySelector('dialog[open]')?S.pid:null;
