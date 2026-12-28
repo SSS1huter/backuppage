@@ -485,6 +485,8 @@ const Git={git:true,db:null,ready:false,cfg:null,map:null,tree:'',gen:0,busy:fal
     const c=await this.api('GET',this.root+'/git/commits/'+head),t=await this.api('GET',this.root+'/git/trees/'+c.tree.sha+'?recursive=1');if(t.truncated)throw new GE('big');
     const v={},img={},need=[];for(const x of t.tree){if(x.type!=='blob')continue;let m=/^vault\/([\w-]{1,60})\.json$/.exec(x.path);if(m){const o=this.map.v[m[1]];v[m[1]]=o&&o.s===x.sha?o:{s:x.sha,u:0,z:x.size};if(v[m[1]].u===0)need.push([m[1],x.sha,x.size||0])}m=/^img\/([a-z0-9]{6,20})$/.exec(x.path);if(m)img[m[1]]={s:x.sha,z:x.size||0}}
     const items=[];let h0=null,n=0;await this.texts(need,(id,txt)=>{n++;if(tick&&n%20===0)tick(n,need.length);let x;try{x=JSON.parse(txt)}catch(e){return}if(!x||x.id!==id||!(x.u>0))return;v[id].u=x.u;if(id==='header')h0=x.h;else items.push(x)});
+    /* 저장소에 글이 있는데 보관함 정보를 못 읽었으면 멈춘다. 비어 있다고 여기면 새 보관함으로 덮어쓸 수 있다 */
+    if(Object.keys(v).length&&(!v.header||!h0&&need.some(x=>x[0]==='header')||h0&&!(h0.id&&h0.salt)))throw new GE('read');
     return{h:h0,items,next:{c:head,v,i:img,st:this.map.st||0},tree:c.tree.sha}},
   take(p){if(p){this.map=p.next;this.tree=p.tree}},
   /* 글은 한 번에 여러 개씩 읽고, 안 되면 하나씩 읽는다 */
@@ -531,7 +533,7 @@ let R=Cloud;
 /* 열쇠는 보관함을 연 뒤에만 풀린다 */
 async function ghSave(c){pref('gh',await seal(S.key,'gh-token',Date.now(),{t:c.t,o:c.o,r:c.r,b:c.b}));pref('ghr',c.o+'/'+c.r)}
 async function ghStart(){if(IN_CLAUDE)return;const x=pref('gh');if(!x||!x.ct)return;let c;try{c=await unseal(S.key,x)}catch(e){return}await Git.open(c);if(!S.key)return Git.stop();R=Git;note();Git.run()}
-const ghWhy=e=>({401:'열쇠(토큰)가 틀렸거나 만료됐어요. 새 열쇠를 넣어 주세요.',403:'이 열쇠로는 저장소에 쓸 수 없어요. 열쇠의 Contents 권한을 Read and write로 해 주세요.',404:'저장소를 찾을 수 없어요. 저장소 이름을 확인하고, 열쇠를 만들 때 이 저장소를 골랐는지 봐 주세요.',public:'이 저장소는 공개로 되어 있어요. 비공개(Private) 저장소를 써 주세요.',net:'깃허브에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',other:'저장소에 다른 보관함이 들어 있어요.',big:'저장소에 파일이 너무 많아서 읽지 못했어요.',moved:'다른 기기가 계속 저장하고 있어서 잠시 뒤에 다시 맞출게요.'}[e]||'깃허브에 저장하지 못했어요. 잠시 뒤에 다시 해 볼게요.');
+const ghWhy=e=>({401:'열쇠(토큰)가 틀렸거나 만료됐어요. 새 열쇠를 넣어 주세요.',403:'이 열쇠로는 저장소에 쓸 수 없어요. 열쇠의 Contents 권한을 Read and write로 해 주세요.',404:'저장소를 찾을 수 없어요. 저장소 이름을 확인하고, 열쇠를 만들 때 이 저장소를 골랐는지 봐 주세요.',public:'이 저장소는 공개로 되어 있어요. 비공개(Private) 저장소를 써 주세요.',net:'깃허브에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',other:'저장소에 다른 보관함이 들어 있어요.',big:'저장소에 파일이 너무 많아서 읽지 못했어요.',read:'저장소에 글은 있는데 제대로 읽지 못했어요. 글은 그대로 있으니 새로고침한 뒤 다시 해 주세요.',moved:'다른 기기가 계속 저장하고 있어서 잠시 뒤에 다시 맞출게요.'}[e]||'깃허브에 저장하지 못했어요. 잠시 뒤에 다시 해 볼게요.');
 /* 내 사이트 주소에서는 이 저장소의 열쇠가 있어야만 처음 열 수 있다. 다른 사람이 새 보관함을 만들지 못한다 */
 const OWN=!IN_CLAUDE&&/^sss1huter\.github\.io$/i.test(location.hostname)?'SSS1huter/backup-1':'';
 const ghDef=()=>OWN||pref('ghr')||((/^([\w-]+)\.github\.io$/i.exec(location.hostname)||[])[1]||'SSS1huter')+'/backup-1';
