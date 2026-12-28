@@ -352,13 +352,21 @@ const sqOn=()=>S.set.sq!==false;
 const split=t=>splitDoc(t).map(x=>x.body);
 const norm=s=>s.replace(/\s+/g,'');
 /* 중복 찾기: 띄어쓰기·기호를 빼고 네 글자씩 겹치는 비율을 잰다. char/user, PC/NPC는 같은 말로 본다 */
-const flat=s=>s.toLowerCase().replace(/(\{\{?\s*|<)(char|user)(\s*\}\}?|>)/g,'\u0001').replace(/(?<![a-z0-9])(npc|pc)(?![a-z0-9])/g,'\u0002').replace(/[^\p{L}\p{N}\u0001\u0002]+/gu,'');
-function grams(t){const g=new Set,lg=t.length>6000;if(t.length<4)return g.add(t);for(let i=0;i+4<=t.length;i++){let x=0;for(let k=0;k<4;k++)x=(Math.imul(x,65599)+t.charCodeAt(i+k))|0;if(!lg||(x&7)===0)g.add(x)}return g}
+/* 글자와 숫자만 남기기. 글자마다 정규식을 돌리면 느려서 처음 한 번 표를 만들어 두고 본다 (0 남김, 1 버림, 2 두 칸짜리 글자) */
+const NOTW=/[^\p{L}\p{N}\u0001\u0002]/u;let WT=null;
+function onlyW(s){if(!WT){WT=new Uint8Array(65536);for(let i=0;i<65536;i++)WT[i]=i>=0xd800&&i<=0xdfff?2:NOTW.test(String.fromCharCode(i))?1:0}let o='',p=-1;
+  for(let i=0;i<s.length;i++){let k=WT[s.charCodeAt(i)],w=1;if(k===2){const c=s.codePointAt(i);w=c>0xffff?2:1;k=NOTW.test(String.fromCodePoint(c))?1:0}if(k){if(p>=0){o+=s.slice(p,i);p=-1}}else if(p<0)p=i;i+=w-1}
+  return p>=0?o+s.slice(p):o}
+const flat=s=>onlyW(s.toLowerCase().replace(/(\{\{?\s*|<)(char|user)(\s*\}\}?|>)/g,'\u0001').replace(/(?<![a-z0-9])(npc|pc)(?![a-z0-9])/g,'\u0002'));
+/* 네 글자 해시를 처음부터 다시 더하지 않고, 앞 글자를 빼고 뒷 글자를 더해 굴린다 */
+const GP=Math.imul(Math.imul(Math.imul(65599,65599),65599),65599)|0;
+function grams(t){const g=new Set,n=t.length,lg=n>6000;if(n<4)return g.add(t);let x=0;for(let i=0;i<n;i++){x=(Math.imul(x,65599)+t.charCodeAt(i))|0;if(i>3)x=(x-Math.imul(GP,t.charCodeAt(i-4)))|0;if(i>2&&(!lg||(x&7)===0))g.add(x)}return g}
 const gc=new Map;
-function sig(id,b){const c=gc.get(id);if(c&&c.b===b)return c;const f=flat(b),n={b,f,n:norm(b),g:grams(f)};gc.set(id,n);return n}
+function sig(id,b){const c=gc.get(id);if(c&&c.b===b)return c;const f=flat(b),n={b,f,n:norm(b),_g:null,get g(){return this._g||(this._g=grams(this.f))}};gc.set(id,n);return n}
 function findDup(b,skip,from){const n=norm(b),f=flat(b),g=grams(f);let best=null;const rank={same:3,flip:2,near:1};
   for(const[id,d]of from||S.it){if(id===skip)continue;if(!from&&LOG()&&(d.body.length>b.length*2||b.length>d.body.length*2))continue;const o=sig(id,d.body);let m=null;
     if(o.n===n)m={kind:'same',pct:100};else if(f&&o.f===f)m={kind:'flip',pct:100};
+    else if(f.length<=6000&&o.f.length>3&&o.f.length-3<g.size*.538)continue;/* 아무리 겹쳐도 70%가 안 되는 짧은 글 */
     else{const thin=G=>new Set([...G].filter(v=>(v&7)===0)),L1=f.length>6000,L2=o.f.length>6000,A=!L1&&L2?thin(g):g,C=L1&&!L2?thin(o.g):o.g,a=A.size,c=C.size;if(2*Math.min(a,c)/(a+c)<.7)continue;let k=0;const[x,y]=a<c?[A,C]:[C,A];let miss=x.size-Math.ceil(.35*(a+c)-1e-9);for(const v of x)if(y.has(v))k++;else if(--miss<0)break;const p=2*k/(a+c);if(p>=.7)m={kind:'near',pct:Math.min(99,Math.round(p*100))}}
     if(m){m.id=id;m.trash=!!d.trash;const w=q=>rank[q.kind]*1000+q.pct-(q.trash?5000:0);if(!best||w(m)>w(best))best=m}}
   return best}
@@ -749,9 +757,10 @@ function side(){if(LOG()||!$('#cats'))return;const all=live(),n=f=>all.filter(([
   const b=(id,name,c)=>h('button',{'aria-pressed':String(S.cat===id),onclick:go(()=>{S.cat=id;S.tags.clear()})},h('span',{},name),h('span',{},c));
   const tc=new Map;for(const[,d]of all)if(inCat(d)&&[...S.tags].every(t=>(d.tags||[]).includes(t)))for(const t of new Set(d.tags||[]))tc.set(t,(tc.get(t)||0)+1);for(const t of S.tags)if(!tc.has(t))tc.set(t,0);
   const ts=[...tc].sort((x,y)=>(S.tags.has(y[0])-S.tags.has(x[0]))||y[1]-x[1]||x[0].localeCompare(y[0],'ko')),shown=S.allTags?ts:ts.slice(0,24);
+  const cc=new Map;for(const[,d]of all){const c=catOf(d);cc.set(c,(cc.get(c)||0)+1)}
   const box=$('#cats'),x=box.scrollLeft,y=box.scrollTop;box.replaceChildren(b('all','전체',all.length),b('hrt',h('span',{'aria-label':'하트',cls:S.cat==='hrt'?'':'hc'},'♥'),n(d=>d.hrt)),b('rank','랭킹',all.filter(([i])=>used(i)>0).length),b('fav','즐겨찾기',n(d=>d.fav)),b('r19','🔞',n(d=>d.r19)),
     ...(S.cat==='trash'||!ts.length?[]:[h('h2',{},'내용 태그'),...shown.map(([t,c])=>h('button',{'aria-pressed':String(S.tags.has(t)),onclick:go(()=>pickTag(t))},h('span',{},'#'+t),h('span',{},c))),...(ts.length>24?[h('button',{onclick:go(()=>S.allTags=!S.allTags)},S.allTags?'태그 줄이기':'태그 '+(ts.length-24)+'개 더')]:[])]),
-    h('h2',{},'큰 분류'),...cats().map(c=>[c,n(d=>catOf(d)===c.id)]).filter(([c,k])=>k||S.cat===c.id).map(([c,k])=>b(c.id,c.name,k)),h('hr'),b('trash','휴지통',S.it.size-all.length));box.scrollLeft=x;box.scrollTop=y}
+    h('h2',{},'큰 분류'),...cats().map(c=>[c,cc.get(c.id)||0]).filter(([c,k])=>k||S.cat===c.id).map(([c,k])=>b(c.id,c.name,k)),h('hr'),b('trash','휴지통',S.it.size-all.length));box.scrollLeft=x;box.scrollTop=y}
 const pickTag=t=>S.tags.has(t)?S.tags.delete(t):S.tags.add(t);
 const JOSA={'은':['은','는'],'는':['은','는'],'이':['이','가'],'가':['이','가'],'을':['을','를'],'를':['을','를'],'과':['과','와'],'와':['과','와']};
 const swap=t=>{const one=(t,k,nm)=>{if(!nm)return t;const c=nm.charCodeAt(nm.length-1),ko=c>=0xac00&&c<=0xd7a3,b=(c-0xac00)%28?0:1;
@@ -766,19 +775,24 @@ function units(){const q=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean),g
     u.ok=S.cat==='trash'||ds.some(d=>inCat(d)&&[...S.tags].every(t=>(d.tags||[]).includes(t)));u.tags=[...new Set(ds.flatMap(d=>d.tags||[]))];
     if(u.ok&&q.length)u.ok=q.every(w=>ds.some(d=>hay(d,hayO).includes(w)||catName(d.cat).toLowerCase().includes(w)))}
   const so=S.cat==='rank'?'use':pref('sort')||'new';return out.filter(u=>u.ok&&(S.cat!=='rank'||u.n>0)).sort((a,b)=>so==='use'?b.n-a.n||b.at-a.at:so==='last'?b.t-a.t||b.at-a.at:so==='name'?(a.group||a.d.title).localeCompare(b.group||b.d.title,'ko'):b.at-a.at)}
+/* 카드에 보이는 것과 버튼이 쓰는 값이 모두 그대로면 전에 만든 카드를 쓴다. 글은 고칠 때마다 새 객체가 되므로 번호로 구별한다 */
+const OID=new WeakMap;let oidN=0;const oid=d=>{let n=OID.get(d);if(!n)OID.set(d,n=++oidN);return n};
+const cardKey=u=>JSON.stringify([u.ids.map(i=>[i,oid(S.it.get(i))]),u.group,u.n,u.pos,u.w,u.medal,u.pos?ago(u.t):0,u.ids.length>1?nextOf(u.ids):0,S.pick?S.pick.indexOf(u.ids[0]):-2,u.ids.includes(S.sel)||!!(S.sel&&u.group&&S.it.get(S.sel)?.group===u.group),catName(u.d.cat),u.tags.slice(0,8).map(t=>S.tags.has(t)?1:0)]);
+function putKids(box,L){const on=new Set(L);for(const e of[...box.childNodes])if(!on.has(e))e.remove();let c=box.firstChild;for(const e of L)if(e===c)c=c.nextSibling;else box.insertBefore(e,c)}
 function list(){const box=$('#listbox');if(!box)return;const y=box.scrollTop;const us=units();
   if(!S.it.size)return box.replaceChildren(h('div',{cls:'blank'},h('h2',{},'첫 OOC를 붙여넣어 보세요'),h('p',{},'모아 둔 문서를 통째로 붙여넣어도 돼요. 하나씩 나누고 제목과 내용 태그를 붙여 드려요.'),h('button',{cls:'go',onclick:()=>addDlg()},'+ 넣기')));
   const names=[S.set.char,S.set.user].filter(Boolean).join(' · ');
   const rank=S.cat==='rank',max=rank&&us.length?us[0].n:1;if(rank)us.forEach((u,i)=>{u.pos=i&&us[i-1].n===u.n?us[i-1].pos:i+1;u.w=Math.max(4,Math.round(u.n/max*55))});
   else if(S.cat!=='trash'){const top=[...S.it].filter(([,d])=>!d.trash).map(([i,d])=>[d.group||i,used(i)]).reduce((m,[k,n])=>m.set(k,Math.max(m.get(k)||0,n)),new Map),v=[...top.values()].filter(n=>n>=3).sort((a,b)=>b-a);for(const u of us){const n=u.n,k=v.indexOf(n);if(n>=3&&k>=0&&k<3)u.medal=k+1}}
   if(S.pick)S.pick=S.pick.filter(i=>S.it.has(i)&&!S.it.get(i).trash);if(S.cat==='trash')S.pick=null;
-  box.replaceChildren(S.pick?pickBar():'',h('div',{id:'bar'},h('span',{cls:'small'},rank?us.length?'복사한 글 '+us.length+'개':'':us.length+'개'),
+  const old=box.cards||new Map,now=box.cards=new Map,npend=!rank&&S.cat!=='trash'?pend().length:0,cardOf=u=>{const k=cardKey(u);let e=old.get(k);if(!e||e.parentNode!==box)e=card(u);now.set(k,e);return e};
+  putKids(box,[S.pick&&pickBar(),h('div',{id:'bar'},h('span',{cls:'small'},rank?us.length?'복사한 글 '+us.length+'개':'':us.length+'개'),
     rank&&h('div',{cls:'seg',role:'group','aria-label':'기간'},[['all','전체 기간'],['month','이번 달'],['week','최근 7일']].map(([v,t])=>h('button',{'aria-pressed':String(S.per===v),onclick:()=>{S.per=v;list()}},t))),
-    !rank&&S.cat!=='trash'&&pend().length>0&&!S.busy&&h('button',{onclick:()=>sample?runAi():aiDlg()},(sample?aiName()+'로 태그 ':'AI로 태그 ')+pend().length+'개'),
+    npend>0&&!S.busy&&h('button',{onclick:()=>sample?runAi():aiDlg()},(sample?aiName()+'로 태그 ':'AI로 태그 ')+npend+'개'),
     S.cat==='trash'&&us.length?armed('모두 완전히 삭제',async()=>{await purge(us.flatMap(u=>u.ids));S.sel=null;draw();detail()}):!rank&&h('button',{cls:'bare',onclick:nameDlg},names?'이름: '+names:'이름 바꿔 복사'),
     !rank&&S.cat!=='trash'&&!S.pick&&S.it.size>1&&h('button',{id:'pick',cls:'bare',onclick:()=>{S.pick=[];list();$('#listbox').scrollTop=0}},'합치기'),
     !rank&&h('select',{id:'sort','aria-label':'정렬',onchange:e=>{pref('sort',e.target.value);list()}},[['new','최근 넣은 순'],['last','최근 복사한 순'],['use','많이 쓴 순'],['name','이름순']].map(([v,t])=>h('option',{value:v,selected:(pref('sort')||'new')===v},t)))),
-    ...us.slice(0,S.show).map(card),us.length>S.show?h('button',{onclick:()=>{S.show+=100;list()}},'더 보기'):'',us.length?'':h('p',{cls:'small'},S.q?'찾는 글이 없어요.':rank?(S.per==='all'?'아직 복사한 글이 없어요. 복사 버튼을 누르면 여기에 순위가 생겨요.':'이 기간에 복사한 글이 없어요.'):'여기에 맞는 글이 없어요.'));box.scrollTop=y}
+    ...us.slice(0,S.show).map(cardOf),us.length>S.show&&h('button',{onclick:()=>{S.show+=100;list()}},'더 보기'),!us.length&&h('p',{cls:'small'},S.q?'찾는 글이 없어요.':rank?(S.per==='all'?'아직 복사한 글이 없어요. 복사 버튼을 누르면 여기에 순위가 생겨요.':'이 기간에 복사한 글이 없어요.'):'여기에 맞는 글이 없어요.')].filter(Boolean));box.scrollTop=y}
 /* ---------- 나뉜 글 합치기 / 연계로 묶기 ---------- */
 async function applyAll(ch,msg,then){const old=new Map([...ch.keys()].map(i=>[i,S.it.get(i)]));for(const[i,d]of ch)await save(i,d);S.pick=null;then&&then();draw();detail();
   toast(msg,'되돌리기',async()=>{for(const[i,d]of old)await save(i,d);if(!S.it.get(S.sel)||S.it.get(S.sel).trash)S.sel=[...old.keys()][0];draw();detail()})}
@@ -876,9 +890,10 @@ function docOf(x,k){const S1='<scr'+'ipt>',S2='</scr'+'ipt>',cs=getComputedStyle
   if(isDoc(x)){const a=/<head(?:\s[^>]*)?>/i.exec(x)||/<html(?:\s[^>]*)?>/i.exec(x)||/<!doctype[^>]*>/i.exec(x),e=a.index+a[0].length;return x.slice(0,e)+hd+x.slice(e)}
   const line=!/<(?:br|p|div|table|li|style|pre)(?=[\s>/])/i.test(x);if(line)x=x.replace(/\n{3,}/g,'\n\n').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
   return'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+hd+'<style>:root{color-scheme:'+sch+'}body{margin:0;padding:2px 0;font:'+(pref('fs')||17)+'px/1.75 '+cs.fontFamily.replace(/</g,'')+';color:'+cs.color+';word-break:keep-all;overflow-wrap:anywhere;'+(line?'white-space:pre-line;':'')+'}img,video,svg{max-width:100%}img{height:auto}summary{cursor:pointer}</style></head><body>'+x+'</body></html>'}
-function frame(x){for(const[k,f]of FR)if(!f.el.isConnected&&f.on)FR.delete(k);const k=uid(),doc=isDoc(x),h0=doc?Math.round(innerHeight*.75):60,f=h('iframe',{cls:'hf',title:'로그 속 HTML',sandbox:'allow-scripts allow-popups allow-popups-to-escape-sandbox',referrerpolicy:'no-referrer'});f.style.height=h0+'px';const o={el:f,h:h0};FR.set(k,o);
+const HF=cls=>h('iframe',{cls,title:'로그 속 HTML'+(cls==='hf'?'':' 크게 보기'),sandbox:'allow-scripts allow-popups allow-popups-to-escape-sandbox',referrerpolicy:'no-referrer'});
+function frame(x){for(const[k,f]of FR)if(!f.el.isConnected&&f.on)FR.delete(k);const k=uid(),doc=isDoc(x),h0=doc?Math.round(innerHeight*.75):60,f=HF('hf');f.style.height=h0+'px';const o={el:f,h:h0};FR.set(k,o);
   fillImgs(x).then(y=>{o.on=true;f.srcdoc=docOf(y,k)});
-  return h('div',{cls:'hfw'},doc&&h('button',{cls:'bare hfb',onclick:()=>{const b=h('iframe',{cls:'hfull',title:'로그 속 HTML 크게 보기',sandbox:'allow-scripts allow-popups allow-popups-to-escape-sandbox',referrerpolicy:'no-referrer'}),d=h('dialog',{cls:'hfd','aria-label':'HTML 크게 보기'},h('button',{cls:'go',onclick:()=>d.close()},'닫기'),b),j=uid();FR.set(j,{el:b,big:true,on:true});d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();fillImgs(x).then(y=>{b.srcdoc=docOf(y,j)})}},'크게 보기'),f)}
+  return h('div',{cls:'hfw'},doc&&h('button',{cls:'bare hfb',onclick:()=>{const b=HF('hfull'),d=h('dialog',{cls:'hfd','aria-label':'HTML 크게 보기'},h('button',{cls:'go',onclick:()=>d.close()},'닫기'),b),j=uid();FR.set(j,{el:b,big:true,on:true});d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();fillImgs(x).then(y=>{b.srcdoc=docOf(y,j)})}},'크게 보기'),f)}
 /* OOC 백업(raw)에서는 HTML이 아닌 글은 원문 모양(별표, 들여쓰기) 그대로 둔다 */
 const htmlView=(b,raw)=>segs(b).flatMap(s=>s.k!=='h'?[raw?h('div',{cls:'rawt'},prose(s.x,true)):prose(s.x,false,true)].flat():[frame(s.x)]);
 /* HTML에 통째로 박힌 큰 그림은 다른 그림처럼 따로 보관하고 본문에는 자리만 남긴다 */
