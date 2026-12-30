@@ -42,6 +42,7 @@ header{background:var(--band);padding:10px 16px;display:flex;gap:8px;align-items
 header h1{font-size:22px;margin:0 8px 0 0;letter-spacing:-.02em;white-space:nowrap}
 header input{flex:1 1 200px;width:auto}
 header .btns{display:flex;gap:4px;margin-left:auto}
+#qs{background:var(--ink);color:var(--bg);padding:8px 16px;display:grid;gap:6px;font-size:14px}#qs[hidden]{display:none}#qs .row{gap:8px;flex-wrap:nowrap}#qs textarea{flex:1 1 160px;min-width:0;height:44px;min-height:44px;resize:none;padding:9px 12px;background:var(--bg);color:var(--ink);overflow:hidden;white-space:nowrap}#qs button{background:none;color:inherit;border-color:currentColor;min-height:44px;padding:4px 14px;white-space:nowrap;flex:none}#qs label.ck{color:inherit;white-space:nowrap;font-weight:600;margin:0;flex:none}#qs-st{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;min-height:34px}#qs-st span{overflow-wrap:anywhere}#qs-st button{min-height:34px;padding:1px 11px;font-size:14px}@media(max-width:640px){#qs{padding:8px 12px}#qs .row{flex-wrap:wrap}#qs textarea{flex-basis:100%}#qs-off{margin-left:auto}header .qsb{display:none}#app:has(#qs:not([hidden])) #fab{display:none}}#qs-on[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #note{background:var(--soft);border-bottom:1px solid var(--line);padding:6px 16px;display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;font-size:14px}
 #main{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.05fr);min-height:0}
 #cats{overflow:auto;padding:12px 8px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
@@ -839,7 +840,7 @@ async function resync(){if(!S.key||syncing||S.wait)return;syncing=true;let n=0;c
   if(S.key===k&&$('#app'))repaint(n)}
 function repaint(n){draw();if(n&&!LOG()&&!$('#detail').contains(document.activeElement))detail()}
 /* 화면은 바로 가리고, 이 기기에 적던 것만 마저 적은 뒤 열쇠를 버린다 */
-async function lock(){if(!S.key||S.locking)return;S.locking=true;hideQ();flushBody();track(stash()).catch(()=>{});document.activeElement?.blur?.();document.querySelectorAll('dialog').forEach(d=>{d.onkill?.();d.remove()});$('#toast')?.remove();$('#root').replaceChildren(h('div',{id:'gate'},h('p',{},'잠그는 중…')));flushSt().catch(()=>{});
+async function lock(){if(!S.key||S.locking)return;S.locking=true;S.qs=null;hideQ();flushBody();track(stash()).catch(()=>{});document.activeElement?.blur?.();document.querySelectorAll('dialog').forEach(d=>{d.onkill?.();d.remove()});$('#toast')?.remove();$('#root').replaceChildren(h('div',{id:'gate'},h('p',{},'잠그는 중…')));flushSt().catch(()=>{});
   for(let i=0;i<4&&jobs.size;i++)await Promise.race([Promise.allSettled([...jobs]),new Promise(z=>setTimeout(z,1500))]);
   wipeState();boot()}
 function wipeState(){Git.stop();R=Cloud;if(!IN_CLAUDE)sample=null;
@@ -895,10 +896,10 @@ function pickBackup(fn){const i=h('input',{type:'file',hidden:true,accept:'.json
 function setMode(m){if(m===S.mode)return;$('#toast')?.remove();pref('mode',m);Object.assign(S,{mode:m,q:'',cat:'all',tags:new Set,sel:null,pick:null,rvf:'',allTags:false,show:100,view:'list',pid:null,open:null,home:false,draft:null,flt:'all',pg:1,qall:false});main()}
 function main(){document.documentElement.dataset.mode=S.mode;$('#root').replaceChildren(h('div',{id:'app'},
   h('header',{},h('div',{id:'modes',role:'group','aria-label':'보관함 바꾸기'},[['ooc','( OOC )'],['log','페어 로그']].map(([m,t])=>h('button',{'aria-pressed':String(S.mode===m),onclick:()=>LOG()?leave(()=>setMode(m)):setMode(m)},t))),h('input',{id:'q',type:'search',placeholder:W('제목, 본문, 태그 검색','제목, 본문 검색'),'aria-label':'검색',value:S.q,oninput:e=>{S.q=e.target.value;S.show=100;if(LOG()){S.pg=1;if(S.view==='trash')S.pid=null;if(S.view!=='write'){if((S.view==='home'||S.view==='time')&&S.q.trim())Object.assign(S,{home:true,qall:true});if(S.home&&!S.q.trim())Object.assign(S,{home:false,qall:false,view:'home'});else S.view='list';lgPage(S.sel?1:0);S.sel=null}}else list()}}),
-    h('div',{cls:'btns'},h('button',{cls:'go add',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기')),h('button',{onclick:backupDlg},'백업'),h('button',{onclick:setDlg},'설정'),h('button',{onclick:lock},'잠그기'))),
-  h('div',{id:'bars'},h('div',{id:'snd',hidden:true}),h('div',{id:'note'})),
+    h('div',{cls:'btns'},h('button',{cls:'go add',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기')),W(h('button',{id:'qs-on',cls:'qsb','aria-pressed':String(!!S.qs),title:'붙여넣는 순간 바로 저장해요',onclick:()=>qsSet(!S.qs)},'바로 저장'),null),h('button',{onclick:backupDlg},'백업'),h('button',{onclick:setDlg},'설정'),h('button',{onclick:lock},'잠그기'))),
+  h('div',{id:'bars'},h('div',{id:'qs',role:'group','aria-label':'바로 저장',hidden:true}),h('div',{id:'snd',hidden:true}),h('div',{id:'note'})),
   LOG()?h('div',{id:'main',cls:'lg'},h('nav',{id:'tree','aria-label':'페어 목록'}),h('section',{id:'page','aria-label':'게시판'})):h('div',{id:'main'},h('nav',{id:'cats','aria-label':'분류'}),h('div',{id:'listbox'}),h('aside',{id:'detail','aria-label':'내용'})),
-  h('button',{id:'fab',cls:'go',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기'))));draw();detail()}
+  h('button',{id:'fab',cls:'go',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기'))));qsDraw();draw();detail()}
 const live=()=>[...S.it].filter(([,d])=>!d.trash);
 function draw(){note();if(LOG())return lgPage();side();list()}
 const unsaved=soft=>{const t=pref('backup')||0;return[...S.recs.values()].filter(r=>r.u>t&&!r.rz&&r.id!=='settings'&&!isSt(r.id)&&!mvDone(r)&&!(soft&&sndDone(r))).length};
@@ -1794,14 +1795,38 @@ function addDlg(init=''){let saving=false,ps=[],mode='auto',sq=sqOn(),fl=flOn(),
       cx={d,want:p.ser?.n};rs.push([uid(),d])}
     const seals=[];for(const[id,d]of rs){const r=await seal(S.key,id,now,d);S.it.set(id,d);S.recs.set(id,r);seals.push(r)}await track(store(seals));dlg.close();S.cat='all';S.tags.clear();S.q='';if($('#q'))$('#q').value='';draw();toast(rs.length+'개를 넣었어요');if(sample&&S.set.auto!==false)runAi(rs.filter(x=>!x[1].ai).map(x=>x[0]))}
   const file=h('input',{type:'file',id:'a-file',multiple:true,accept:'.txt,.md,text/plain',hidden:true,onchange:async()=>{const t=[];for(const f of file.files)t.push(await f.text());ta.value=[ta.value,...t].filter(x=>x.trim()).join('\n\n=====\n\n');calc()}});
-  const dlg=modal('OOC 넣기',[ta,h('div',{cls:'row'},!IN_CLAUDE&&navigator.clipboard?.readText&&h('button',{onclick:async()=>{try{ta.value=await navigator.clipboard.readText();calc()}catch(e){ta.focus();toast('직접 붙여넣어 주세요')}}},'클립보드에서 붙여넣기'),h('button',{onclick:()=>file.click()},'텍스트 파일 넣기'),file,aib),way,h('label',{for:'a-mode'},'나누는 기준',msel),h('label',{cls:'ck'},h('input',{type:'checkbox',id:'a-sq',checked:sq,onchange:e=>{sq=e.target.checked;reshape();save('settings',{...S.set,sq})}}),'빈칸이 너무 많으면 자동으로 줄이기'),h('label',{cls:'ck'},h('input',{type:'checkbox',id:'a-fl',checked:fl,onchange:e=>{fl=e.target.checked;for(const p of ps)p.flt=undefined;reshape();save('settings',{...S.set,fl})}}),'[OOC: ] 괄호 밖에 섞인 글자 걸러내기'),info,h('p',{cls:'small'},'나눌 곳이 틀리면 그 자리에 ===== 줄을 넣거나 아래에서 합치세요.'),sum,box,more],go);
+  const dlg=modal('OOC 넣기',[ta,h('div',{cls:'row'},!IN_CLAUDE&&navigator.clipboard?.readText&&h('button',{onclick:async()=>{try{ta.value=await navigator.clipboard.readText();calc()}catch(e){ta.focus();toast('직접 붙여넣어 주세요')}}},'클립보드에서 붙여넣기'),h('button',{onclick:()=>file.click()},'텍스트 파일 넣기'),file,h('button',{id:'a-qs',onclick:()=>{if(ta.value.trim())return toast('넣던 글을 먼저 저장해 주세요');dlg.close();qsSet(true)}},'바로 저장 켜기'),aib),way,h('label',{for:'a-mode'},'나누는 기준',msel),h('label',{cls:'ck'},h('input',{type:'checkbox',id:'a-sq',checked:sq,onchange:e=>{sq=e.target.checked;reshape();save('settings',{...S.set,sq})}}),'빈칸이 너무 많으면 자동으로 줄이기'),h('label',{cls:'ck'},h('input',{type:'checkbox',id:'a-fl',checked:fl,onchange:e=>{fl=e.target.checked;for(const p of ps)p.flt=undefined;reshape();save('settings',{...S.set,fl})}}),'[OOC: ] 괄호 밖에 섞인 글자 걸러내기'),info,h('p',{cls:'small'},'나눌 곳이 틀리면 그 자리에 ===== 줄을 넣거나 아래에서 합치세요.'),sum,box,more],go);
   dlg.dataset.draft='1';dlg.isDirty=()=>ta.value.trim();dlg.text=()=>go.disabled&&saving?'':ta.value;dlg.addEventListener('close',()=>{ctl?.abort();stashSoon()});calc();ta.focus()}
 const typing=()=>{const a=document.activeElement;return!!a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&!/^(checkbox|radio|button|file|range|submit)$/.test(a.type))};
 document.addEventListener('paste',e=>{const c=e.clipboardData;if(!c||!S.key||document.querySelector('dialog[open]'))return;const t=c.getData('text'),ty=typing(),f=[...c.files].some(asImg);
   if(S.view==='write'&&LOG()){if(S.draft?.board==='pic'&&(f&&(!ty||!t.trim())||!ty&&/<img/i.test(c.getData('text/html')))){e.preventDefault();addPics(picsOf(c),(fs,no)=>S.putPic(fs,no))}return}
   const pid=galPid(),onG=pid&&S.view==='list'&&(S.board==='gal'||S.board==='pic');
   if(f&&(!t.trim()||onG&&!ty)||onG&&!ty&&!t.trim()&&/<img/i.test(c.getData('text/html'))){e.preventDefault();return pid?addPics(picsOf(c),(fs,no)=>intake(fs,pid,no)):noPlace()}
+  if(S.qs&&!LOG()&&t.trim()&&(!ty||e.target?.id==='qs-in')){e.preventDefault();return quick(t)}
   if(ty||!t.trim())return;if(LOG()){if(pairList().length){e.preventDefault();write(null,tidy(t))}return}e.preventDefault();addDlg(t)});
+
+/* ---------- 바로 저장: 켜 두면 붙여넣는 순간 저장한다. 한 번 붙여넣은 글은 [OOC: ] 덩어리로만 나누고, 이미 있는 글은 넣지 않는다 ---------- */
+function qsSet(on){S.qs=on?{r19:false,n:0,log:[],m:[]}:null;qsDraw();if(on)qsFocus();else $('#qs-on')?.focus()}
+const qsFocus=()=>{if(matchMedia('(hover:hover)').matches)$('#qs-in')?.focus({preventScroll:true})};
+const qsT=t=>'“'+(t.length>30?t.slice(0,29)+'…':t)+'”';
+function qsDraw(){const b=$('#qs');if(!b)return;const Q=S.qs;b.hidden=!Q||LOG();$('#qs-on')?.setAttribute('aria-pressed',String(!!Q));if(b.hidden)return b.replaceChildren();
+  if(b.q!==Q||!b.firstChild){b.q=Q;let was=0;const ta=h('textarea',{id:'qs-in',rows:1,'aria-label':'붙여넣으면 바로 저장되는 칸',placeholder:'여기에 붙여넣으면 바로 저장돼요',spellcheck:false,oninput:()=>{const v=ta.value,n=v.length-was;was=v.length;/* 폰 자판의 붙여넣기는 글자가 한꺼번에 들어온다 */if(n>=12&&v.trim()){ta.value='';was=0;quick(v)}}});
+    b.replaceChildren(h('div',{cls:'row'},ta,!IN_CLAUDE&&navigator.clipboard?.readText&&h('button',{id:'qs-clip',onclick:async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){ta.focus();return toast('직접 붙여넣어 주세요')}t.trim()?quick(t):toast('복사한 글이 없어요')}},'붙여넣기'),h('label',{cls:'ck'},h('input',{type:'checkbox',id:'qs-r',checked:Q.r19,onchange:e=>{Q.r19=e.target.checked;qsFocus()}}),'🔞으로 넣기'),h('button',{id:'qs-off',onclick:()=>qsSet(false)},'끄기')),h('div',{id:'qs-st',role:'status'}))}
+  $('#qs-st').replaceChildren(...[Q.n>0&&h('b',{},'이번에 '+Q.n+'개 저장'),...(Q.m.length?Q.m:[h('span',{},'다른 곳에서 글을 복사하고 여기서 붙여넣으세요.')]),Q.log.length>0&&h('button',{id:'qs-undo',onclick:qsUndo},'되돌리기')].filter(Boolean))}
+let qsP=Promise.resolve();const quick=t=>qsP=qsP.then(()=>quick1(t)).catch(()=>{toast('저장하지 못했어요. 다시 붙여넣어 주세요')});
+async function quick1(t){const Q=S.qs,key=S.key;if(!Q||!key||LOG())return;const sp=splitDoc(t),lost=[...sp.left],same=[],near=[],L=[],seen=new Set,now=Date.now();let last=null;
+  for(const x of sp){const o=oocOnly(x.body),w=o?o.out.replace(/[^\p{L}\p{N}]/gu,'').length:0,cut=!!o&&flOn()&&o.auto&&w<=40,{body}=shape(x.body,false,sqOn(),cut),k=norm(body);if(!k||seen.has(k))continue;seen.add(k);if(cut&&w)lost.push(o.out.replace(/\s+/g,' '));
+    const dp=findDup(body),ser=seriesOf(x.body),c=!!(last&&ser&&last.m===ser.m&&ser.n===last.n+1);last=ser;if(dp?.kind==='same'&&!dp.trash){same.push(dp.id);continue}if(dp&&!dp.trash)near.push(dp.id);
+    const a=titleOf(body);L.push({c,ser,d:{title:x.title||a.title,desc:a.desc,...classify(body),body,tv:2,lk:x.title?{g:1}:{},r19:Q.r19,hrt:false,fb:autoFb(body),at:now-L.length}})}
+  /* 1/3, 2/3처럼 번호가 이어지는 글은 연계로 묶는다 */
+  const used=new Set([...S.it.values()].map(d=>d.group).filter(Boolean));for(let i=1;i<L.length;i++)if(L[i].c&&L[i].ser&&L[i-1].ser){const p=L[i-1].d;if(!p.group){let g=p.title,k=2;while(used.has(g))g=p.title+' '+k++;used.add(g);p.group=g;p.n=L[i-1].ser.n}L[i].d.group=p.group;L[i].d.n=L[i].ser.n}
+  const ids=[],rs=[];for(const{d}of L){const id=uid(),r=await seal(key,id,now,d);if(S.key!==key)return;S.it.set(id,d);S.recs.set(id,r);ids.push(id);rs.push(r)}
+  const go=id=>h('button',{onclick:()=>{if(S.it.has(id))open(id)}},'보기'),nm=id=>qsT(S.it.get(id)?.title||'');Q.m=[];if(ids.length){Q.n+=ids.length;Q.log.push(ids);Q.m.push(h('span',{},ids.length>1?'방금 '+ids.length+'개로 나눠 넣었어요.':'방금 '+qsT(L[0].d.title)))}
+  if(same.length)Q.m.push(h('span',{},'이미 있는 글이라 넣지 않았어요: '+nm(same[0])+(same.length>1?' 외 '+(same.length-1)+'개':'')),go(same[0]));else if(near.length)Q.m.push(h('span',{},'비슷한 글이 있어요: '+nm(near[0])),go(near[0]));
+  if(lost.length)Q.m.push(h('span',{},'괄호 밖 글자는 뺐어요: '+lost.join(' / ').slice(0,60)));if(!ids.length&&!same.length)Q.m.push(h('span',{},'저장할 글이 없어요.'));
+  if(ids.length){Object.assign(S,{cat:'all',q:'',rvf:'',show:100});S.tags.clear();if($('#q'))$('#q').value='';draw();$('#listbox')&&($('#listbox').scrollTop=0)}qsDraw();if($('#qs')?.contains(document.activeElement)||document.activeElement===document.body)qsFocus();
+  if(rs.length){await track(store(rs));if(sample&&S.set.auto!==false)runAi(ids)}}
+function qsUndo(){const Q=S.qs,ids=Q?.log.pop();if(!ids)return;return qsP=qsP.then(async()=>{const on=ids.filter(i=>S.it.has(i)),t=on.length===1?qsT(S.it.get(on[0]).title):on.length+'개';if(on.includes(S.sel))S.sel=null;await purge(on);Q.n=Math.max(0,Q.n-ids.length);Q.m=[h('span',{},t+' 저장을 되돌렸어요.')];draw();detail();qsDraw();qsFocus()}).catch(()=>{})}
 
 /* ---------- 백업 ---------- */
 /* 그림이 많아도 메모리를 덜 쓰게 조각을 하나씩 읽어 파일에 이어 붙인다 */
