@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>OOC 보관함</title>
-<meta name="claude:search" content="비밀번호로 잠그는 개인용 보관함. 위쪽 버튼으로 OOC 프롬프트 보관함과 페어 로그 게시판을 오간다. OOC는 나누고 분류해 바로 복사하고, 페어마다 OOC 백업, 로그 백업, 그림 갤러리 게시판과 방 자료(장기기억, 지침, 캐릭터 설정), 시리즈 읽기, 연표, 명대사 모음이 있다. 게시글에 쓴 OOC는 보관함과 이어진다. 노랑과 분홍 화면. 프롬프트 저장소, 개인 게시판, 이미지 갤러리.">
+<meta name="claude:search" content="비밀번호로 잠그는 개인용 보관함. 위쪽 버튼으로 OOC 프롬프트 보관함과 페어 로그 게시판을 오간다. OOC는 나누고 분류해 바로 복사하고, 페어마다 OOC 백업, 로그 백업, 그림 갤러리 게시판과 방 자료(장기기억, 지침, 캐릭터 설정), 시리즈 읽기, 연표, 명대사 모음이 있다. 게시글에 쓴 OOC는 보관함과 이어진다. 노랑과 분홍 화면. 프롬프트 저장소, 개인 게시판, 이미지 갤러리. 아티팩트에서는 안 보낸 OOC를 버튼 하나로 개인 사이트에 보내고, 받는 쪽에서 겹치는 글을 골라 뺄 수 있다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -160,6 +160,10 @@ label .dh{color:var(--ink);margin-bottom:4px}.da{display:flex;flex-wrap:wrap;gap
 .pps{display:grid;max-height:46vh;overflow:auto;border-block:1px solid var(--line)}.pps button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:500;padding:9px 4px}.pps b{display:block}.pps small{color:var(--mute);font-size:14px}.pps button[aria-pressed=true]{background:var(--soft)}
 .tdh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}.tdh h2{margin:0;font-size:24px}.tdg{border:1.5px solid var(--ink);border-radius:14px;margin:12px 0;overflow:hidden}.tdg .gh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;background:var(--band);padding:8px 12px}.tdg .gh b{flex:1 1 150px;font-size:17px}.tdg .gh button{min-height:38px;padding:4px 12px;font-size:14px}.tdm{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line)}.tdm b{display:block;line-height:1.35}.tdm pre{font-size:14px;line-height:1.6;color:var(--mute)}.tdm pre.cl{max-height:4.8em;overflow:hidden}.tdm mark{background:var(--hi);color:#17160f}
 .tgs{display:grid;max-height:52vh;overflow:auto;border-block:1px solid var(--line)}.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px}.tg>span:first-child{flex:1 1 120px;font-weight:600}.tg>span small{margin-left:8px;color:var(--mute);font-weight:500}.tg input{flex:1 1 140px;width:auto}.tg button{min-height:38px;padding:4px 12px;font-size:14px}
+a.go{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid #17160f;border-radius:8px;background:var(--hi);color:#17160f;font-weight:600;text-decoration:none}
+#snd{background:var(--soft);border-bottom:1px solid var(--line);padding:6px 16px;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}#snd[hidden]{display:none}#snd a.go,#snd button{min-height:38px;padding:4px 14px}
+#g-in{background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:15px}
+.ad{border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;display:grid;gap:8px;padding-bottom:10px}.ad.off{border-color:var(--line)}.ad.off .two{opacity:.55}.ad .gh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;background:var(--band);padding:6px 12px}.ad>:not(.gh){margin:0 12px}.ad .two{gap:12px;align-items:start}.ad .two>div{display:grid;gap:4px;min-width:0}.ad b{line-height:1.35;overflow-wrap:anywhere}.ad pre{margin:0;font:inherit;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:8px;padding:8px 10px}.ad pre.cl{max-height:8em;overflow:hidden}.ad mark{background:var(--hi);color:#17160f}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 16px;z-index:9;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);font-weight:600}
 #toast button{background:none;color:inherit;border-color:currentColor;min-height:36px;padding:2px 10px}
 </style>
@@ -702,7 +706,7 @@ async function takeBlobs(v,k){if(!Array.isArray(v.blobs)||!v.blobs.length)return
 async function purge(ids){ids=[ids].flat();for(const[i,d]of S.maps.ser)if(ids.includes(d.pid)&&!ids.includes(i))ids.push(i);const gone=ids.map(i=>S.it.get(i)).filter(d=>d&&(d.kind==='log'||d.kind==='pair')),rs=ids.map(id=>({id,u:Math.max(Date.now(),(S.recs.get(id)?.u||0)+1,(LU.get(id)||0)+1),del:1}));
   for(const r of rs){S.recs.set(r.id,r);S.it.delete(r.id);gc.delete(r.id)}await track(store(rs));await dropImgs(gone)}
 /* 다른 보관함의 백업을 합친다. 여기 있던 글은 지우거나 휴지통에 넣지 않고, 복사 횟수는 큰 쪽을 남기고, 내용이 똑같은 OOC는 건너뛴다 */
-async function addForeign(v,pass,raw){const k=await importDek(raw||await unwrap(pass,v.h)),mine=[],got=[],c={add:0,upd:0,dup:0},have=new Map,names=new Map,idOf=new Map,to=new Map;let ml=null;
+async function addForeign(v,pass,raw,ask){const k=raw instanceof CryptoKey?raw:await importDek(raw||await unwrap(pass,v.h)),mine=[],got=[],c={add:0,upd:0,dup:0},have=new Map,names=new Map,idOf=new Map,to=new Map;let ml=null;
   for(const[oi,d]of S.maps.ooc){if(!d.trash&&!idOf.has(norm(d.body)))idOf.set(norm(d.body),oi);if(d.group)names.set(d.group,Math.max(names.get(d.group)||0,d.n||0));if(!d.trash){const t=norm(d.body);have.set(t,(have.get(t)||new Set).add(d.group||''))}}
   /* 양쪽이 같은 글(번호)을 나눠 가진 묶음. 이름만 같은 묶음과 구별한다 */
   const both=new Set(v.items.map(r=>S.maps.ooc.get(r&&r.id)?.group).filter(Boolean));
@@ -712,14 +716,20 @@ async function addForeign(v,pass,raw){const k=await importDek(raw||await unwrap(
     mine.push(await seal(S.key,r.id,r.u,d))}
   const ref=new Set(got.flatMap(g=>(g.d.oocs||[]).map(x=>x.ref)).filter(Boolean)),by=new Map,used=new Set([...names.keys(),...got.map(g=>g.d.group)]);
   for(const g of got)if(!g.x&&!g.d.kind&&g.d.group)by.set(g.d.group,[...(by.get(g.d.group)||[]),g]);else g.skip=!!g.at;
-  for(const[name,L]of by){const live=L.filter(g=>!g.d.trash),join=names.has(name)&&(both.has(name)||live.some(g=>g.at&&g.at.has(name)));L.sort((a,b)=>(a.d.n||0)-(b.d.n||0));
+  for(const[name,L]of by){const live=L.filter(g=>!g.d.trash),join=names.has(name)&&(both.has(name)||live.some(g=>g.at&&g.at.has(name)));L.sort((a,b)=>(a.d.n||0)-(b.d.n||0));L.join=join;
     if(join){/* 사이트에 있는 묶음의 이어지는 글: 겹치는 글은 빼고 나머지는 뒤에 잇는다 */let n=names.get(name);for(const g of L)if(g.at&&g.at.has(name))g.skip=true;else if((g.d.n||0)<=n)g.d={...g.d,n:++n}}
     else if(live.length&&live.every(g=>g.at))live.forEach(g=>g.skip=true);
     else if(names.has(name)){let t=name,q=2;while(used.has(t))t=name+' '+q++;used.add(t);for(const g of L)g.d={...g.d,group:t}}}
-  for(const{r,d,skip}of got)if(skip&&!ref.has(r.id))to.set(r.id,idOf.get(norm(d.body)));
-  for(let{r,d,x,skip}of got){if(skip&&!ref.has(r.id)){c.dup++;continue}if(d.kind==='set')d={...d,ids:(d.ids||[]).map(i=>to.get(i)||i)};mine.push(await seal(S.key,r.id,r.u,d));x?c.upd++:c.add++}
+  /* 새로 들어올 OOC가 있던 글과 겹치면 물어본다. 뺀 글을 쓰던 세트와 페어 로그는 있던 글로 잇는다 */
+  if(ask){const F=got.filter(g=>!g.x&&!g.d.kind&&!g.d.trash),y=F.length?await ask(F):1;if(!y)return null;c.ask=1;c.old=F.filter(g=>g.old).length;
+    for(const[,L]of by){const live=L.filter(g=>!g.d.trash),kp=live.filter(g=>!g.skip);if(L.join||kp.length===live.length)continue;kp.forEach((g,i)=>{g.d={...g.d,n:i+1};if(kp.length===1){delete g.d.group;delete g.d.n}})}}
+  const out=g=>g.skip&&(ask||!ref.has(g.r.id));
+  for(const g of got)if(out(g))to.set(g.r.id,g.same||idOf.get(norm(g.d.body)));
+  for(const g of got){const{r,x}=g;let d=g.d;if(out(g)){c.dup++;continue}if(d.kind==='set')d={...d,ids:(d.ids||[]).map(i=>to.get(i)||i)};if(ask&&d.kind==='log'&&(d.oocs||[]).some(o=>to.has(o.ref)))d={...d,oocs:d.oocs.map(o=>to.has(o.ref)?{...o,ref:to.get(o.ref)}:o)};if(ask&&x&&!d.kind)d=keepMine(d,x);mine.push(await seal(S.key,r.id,r.u,d));x?c.upd++:c.add++}
   await absorb(mine);await store(mine);await takeBlobs(v,k);if(Array.isArray(ml)){const M=MLS(),n=ml.filter(m=>!M.some(x=>x.k===m.k));if(n.length)await save('settings',{...S.set,ml:[...M,...n]})}return c}
-const merged=c=>[c.add&&'새로 '+c.add+'개를 넣었어요',c.upd&&c.upd+'개는 더 최근 내용으로 바꿨어요',c.dup&&'이미 있는 똑같은 글 '+c.dup+'개는 건너뛰었어요'].filter(Boolean).join('. ')||'새로 넣을 글이 없어요. 이미 모두 있어요';
+/* 같은 글을 새 내용으로 바꿀 때, 받는 쪽에서 따로 붙인 표시·메모·분류·태그·묶음은 남긴다 */
+const keepMine=(d,x)=>{const o={...d},a=lk(d),b=lk(x),l={...a};for(const k of['hrt','fav','r19'])if(x[k])o[k]=true;if(!d.memo&&x.memo)o.memo=x.memo;if(!d.fb?.length&&x.fb?.length)o.fb=x.fb;if(x.nd?.length)o.nd=[...new Set([...(d.nd||[]),...x.nd])];if(x.xo?.length)o.xo=x.xo;if(b.c&&!a.c){o.cat=x.cat;l.c=1}if(b.t&&!a.t){o.tags=x.tags;l.t=1}if(b.g&&!a.g){o.title=x.title;l.g=1}if(x.group&&x.group!==d.group){o.group=x.group;o.n=x.n}o.lk=l;return o};
+const merged=c=>[c.add&&'새로 '+c.add+'개를 넣었어요',c.upd&&c.upd+'개는 더 최근 내용으로 바꿨어요',c.dup&&(c.ask?'겹치는 글 '+c.dup+'개는 뺐어요':'이미 있는 똑같은 글 '+c.dup+'개는 건너뛰었어요')].filter(Boolean).join('. ')||'새로 넣을 글이 없어요. 이미 모두 있어요';
 /* 아티팩트 초기화: 글, 페어, 그림, 복사 기록을 모두 지운다. 비밀번호와 설정은 남긴다 */
 async function wipeAll(){clearTimeout(stT);stDirty=false;const gone=withPics(),now=Date.now(),rs=[...S.recs.values()].filter(r=>r.id!=='settings'&&!r.rz).map(r=>({id:r.id,u:Math.max(now,r.u+1,(LU.get(r.id)||0)+1),del:1,rz:1}));
   for(const r of rs){S.recs.set(r.id,r);S.it.delete(r.id);gc.delete(r.id)}S.st.clear();const d=uid();pref('dev',d);DEV='stats-'+d;pref('stats',null);stats={};
@@ -754,7 +764,7 @@ async function enter(pass,then,late,raw){if(!raw)try{raw=await unwrap(pass,S.h)}
   /* 파일에 들어 있던 내용을 이 기기에 다 옮겼으면 그 사본은 메모리에서 비운다 */
   if(okL&&L.db&&B.db&&!EB.size&&S.emb&&S.emb.h.id===S.h.id)$('#vault').textContent='null';S.src=[];S.local=S.remote=S.emb=null;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  active=Date.now();await tidyLogs();await unstash();main();if(then)await then();else await ghStart();await aiStart();drainUp();drainDel();if(rec&&S.key)newPwDlg(pass);if(!late)await settle()}
+  active=Date.now();await tidyLogs();await unstash();main();if(then)await then();else await ghStart();await aiStart();drainUp();drainDel();if(rec&&S.key)newPwDlg(pass);if(!late)await settle();inPull()}
 async function create(pass){if(IN_CLAUDE&&pre)await pre.rem.catch(()=>{});const raw=rnd(32);S.h=await wrap(pass,raw,uid());S.key=await importDek(raw);const hr={id:'header',u:S.h.hu,h:S.h};await store([hr]);active=Date.now();main();pref('gh',null);pref('ai',null)}
 let syncing=false;
 async function resync(){if(!S.key||syncing||S.wait)return;syncing=true;let n=0;const k=S.key;try{const l=await L.load();if(l.h&&l.h.id===S.h.id){if(l.h.hu>S.h.hu)S.h=l.h;n+=await absorb(l.items)}
@@ -763,7 +773,7 @@ async function resync(){if(!S.key||syncing||S.wait)return;syncing=true;let n=0;c
   if(S.key===k&&$('#app'))repaint(n)}
 function repaint(n){draw();if(n&&!LOG()&&!$('#detail').contains(document.activeElement))detail()}
 /* 화면은 바로 가리고, 이 기기에 적던 것만 마저 적은 뒤 열쇠를 버린다 */
-async function lock(){if(!S.key||S.locking)return;S.locking=true;hideQ();flushBody();track(stash()).catch(()=>{});document.activeElement?.blur?.();document.querySelectorAll('dialog').forEach(d=>d.remove());$('#toast')?.remove();$('#root').replaceChildren(h('div',{id:'gate'},h('p',{},'잠그는 중…')));flushSt().catch(()=>{});
+async function lock(){if(!S.key||S.locking)return;S.locking=true;hideQ();flushBody();track(stash()).catch(()=>{});document.activeElement?.blur?.();document.querySelectorAll('dialog').forEach(d=>{d.onkill?.();d.remove()});$('#toast')?.remove();$('#root').replaceChildren(h('div',{id:'gate'},h('p',{},'잠그는 중…')));flushSt().catch(()=>{});
   for(let i=0;i<4&&jobs.size;i++)await Promise.race([Promise.allSettled([...jobs]),new Promise(z=>setTimeout(z,1500))]);
   wipeState();boot()}
 function wipeState(){Git.stop();R=Cloud;if(!IN_CLAUDE)sample=null;
@@ -793,7 +803,7 @@ async function saveFile(name,data){try{if(IN_CLAUDE){if(!dl)return toast('여기
 
 /* ---------- 잠금 화면 ---------- */
 const weak=p=>p.length<10?'10자 이상으로 정해 주세요.':/^\d+$/.test(p)?'숫자만으로는 쉽게 뚫려요. 글자를 섞어 주세요.':new Set(p).size<5?'같은 글자가 너무 많아요.':'';
-function gate(kids,submit){const er=h('p',{cls:'err',role:'alert'});const f=h('form',{onsubmit:async e=>{e.preventDefault();const b=f.querySelector('button.go');b.disabled=true;const old=b.textContent;b.textContent='여는 중…';er.textContent='';try{const m=await submit(f);if(m)er.textContent=m}catch(x){if(x&&x.pw)er.textContent=rcNorm(f.querySelector('#pw')?.value||'').length===24?'비밀번호나 복구 코드가 맞지 않아요.':'비밀번호가 맞지 않아요.';else{S.key=null;er.textContent='여는 중에 문제가 생겼어요. 새로고침한 뒤 다시 열어 주세요.'}}b.disabled=false;b.textContent=old}},h('h1',{},W('OOC 보관함','페어 로그 보관함')),kids(er));
+function gate(kids,submit){const er=h('p',{cls:'err',role:'alert'});const f=h('form',{onsubmit:async e=>{e.preventDefault();const b=f.querySelector('button.go');b.disabled=true;const old=b.textContent;b.textContent='여는 중…';er.textContent='';try{const m=await submit(f);if(m)er.textContent=m}catch(x){if(x&&x.pw)er.textContent=rcNorm(f.querySelector('#pw')?.value||'').length===24?'비밀번호나 복구 코드가 맞지 않아요.':'비밀번호가 맞지 않아요.';else{S.key=null;er.textContent='여는 중에 문제가 생겼어요. 새로고침한 뒤 다시 열어 주세요.'}}b.disabled=false;b.textContent=old}},h('h1',{},W('OOC 보관함','페어 로그 보관함')),inb.length>0&&h('p',{id:'g-in'},'아티팩트에서 보낸 OOC '+inN()+'개를 받아 뒀어요. 열면 이어서 합쳐요.'),kids(er));
   $('#root').replaceChildren(h('div',{id:'gate'},h('div',{cls:'paren'},h('i',{'aria-hidden':'true'},'('),f,h('i',{'aria-hidden':'true'},')'))));if(matchMedia('(pointer:fine)').matches)f.querySelector('input')?.focus()}
 const forgot=re=>h('details',{id:'fg'},h('summary',{style:'cursor:pointer;min-height:36px;font-size:14px'},'비밀번호를 잊었어요'),h('p',{style:'font-size:14px'},'만들어 둔 복구 코드를 비밀번호 칸에 넣으면 열려요. 그다음 새 비밀번호를 정해요.'),re&&OWN&&h('p',{style:'font-size:14px;margin-top:8px'},'다른 기기에서 만든 코드가 맞지 않으면 저장소 열쇠로 다시 연결해 보세요.'),re&&OWN&&h('button',{type:'button',style:'margin-top:8px',onclick:ghGate},'저장소 열쇠로 연결'));
 const pw=(id,name,auto)=>h('label',{for:id},name,h('input',{id,type:'password',autocomplete:auto,required:true}));
@@ -803,6 +813,7 @@ async function boot(){
   document.documentElement.dataset.mode=S.mode;const p=await prep();S.src=[];S.local=S.remote=S.emb=null;S.off=false;S.h=p.lh||p.v&&p.v.h||null;
   if(IN_CLAUDE&&!dl)window.claude.use('downloads').then(x=>dl=x).catch(()=>{});
   if(IN_CLAUDE&&!sample)window.claude.use('sample').then(x=>{sample=x;if(S.key&&$('#app')){draw();if(!$('#detail').contains(document.activeElement))detail()}}).catch(()=>{});
+  if(!IN_CLAUDE)await inLoad();
   S.void=null;if(OWN&&S.h&&!pref('gh')&&![...(await p.local).items,...(p.v?p.v.items:[])].some(r=>!r.del&&r.id!=='settings'&&!isSt(r.id))){S.void=S.h.id;S.h=null}
   /* 이 기기에 아무것도 없을 때만 온라인을 기다린다 */
   if(!S.h&&IN_CLAUDE){try{S.h=await p.head;if(!R.db)S.off=true}catch(e){S.off=true}}
@@ -811,7 +822,7 @@ async function boot(){
   return OWN?ghGate():newGate();
 }
 function newGate(c){gate(er=>[h('p',{},'나만 여는 비밀번호를 정하세요. 저장하는 모든 글이 이 비밀번호로 암호화돼요.'),pw('pw','비밀번호 (10자 이상)','new-password'),pw('pw2','한 번 더','new-password'),h('p',{cls:'small'},'잊으면 아무도 되찾아 줄 수 없어요. 다른 곳에 꼭 적어 두고, 만든 뒤 설정에서 복구 코드도 만들어 두세요.'),er,h('button',{cls:'go'},'보관함 만들기'),!c&&h('button',{type:'button',onclick:()=>pickBackup(v=>{S.src=[v];S.h=v.h;gate(er=>[h('p',{},'백업 파일의 비밀번호를 넣어 주세요.'),pw('pw','비밀번호','current-password'),er,h('button',{cls:'go'},'열기')],async f=>{await enter(f.querySelector('#pw').value)})})},'백업 파일로 시작'),!c&&!IN_CLAUDE&&h('button',{type:'button',id:'g-from',onclick:ghGate},'깃허브 저장소에서 가져오기')],
-    async f=>{const a=f.querySelector('#pw').value,w=weak(a);if(w)return w;if(a!==f.querySelector('#pw2').value)return'두 비밀번호가 달라요.';await create(a);if(c){await ghSave(c);await Git.open(c);R=Git;note();Git.run()}})}
+    async f=>{const a=f.querySelector('#pw').value,w=weak(a);if(w)return w;if(a!==f.querySelector('#pw2').value)return'두 비밀번호가 달라요.';await create(a);if(c){await ghSave(c);await Git.open(c);R=Git;note();Git.run()}inPull()})}
 function pickBackup(fn){const i=h('input',{type:'file',hidden:true,accept:'.json,.html,.htm,application/json,text/html',onchange:async()=>{const f=i.files[0];i.remove();if(!f)return;const t=await f.text();let v=null;try{v=JSON.parse(t)}catch(e){try{v=JSON.parse(new DOMParser().parseFromString(t,'text/html').querySelector('#vault').textContent)}catch(e){}}okVault(v)?fn(v):toast('OOC 보관함 백업 파일이 아니에요')}});document.body.append(i);i.click()}
 
 /* ---------- 메인 ---------- */
@@ -819,13 +830,13 @@ function setMode(m){if(m===S.mode)return;$('#toast')?.remove();pref('mode',m);Ob
 function main(){document.documentElement.dataset.mode=S.mode;$('#root').replaceChildren(h('div',{id:'app'},
   h('header',{},h('div',{id:'modes',role:'group','aria-label':'보관함 바꾸기'},[['ooc','( OOC )'],['log','페어 로그']].map(([m,t])=>h('button',{'aria-pressed':String(S.mode===m),onclick:()=>LOG()?leave(()=>setMode(m)):setMode(m)},t))),h('input',{id:'q',type:'search',placeholder:W('제목, 본문, 태그 검색','제목, 본문 검색'),'aria-label':'검색',value:S.q,oninput:e=>{S.q=e.target.value;S.show=100;if(LOG()){S.pg=1;if(S.view==='trash')S.pid=null;if(S.view!=='write'){if((S.view==='home'||S.view==='time')&&S.q.trim())Object.assign(S,{home:true,qall:true});if(S.home&&!S.q.trim())Object.assign(S,{home:false,qall:false,view:'home'});else S.view='list';lgPage(S.sel?1:0);S.sel=null}}else list()}}),
     h('div',{cls:'btns'},h('button',{cls:'go add',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기')),h('button',{onclick:backupDlg},'백업'),h('button',{onclick:setDlg},'설정'),h('button',{onclick:lock},'잠그기'))),
-  h('div',{id:'note'}),
+  h('div',{id:'bars'},h('div',{id:'snd',hidden:true}),h('div',{id:'note'})),
   LOG()?h('div',{id:'main',cls:'lg'},h('nav',{id:'tree','aria-label':'페어 목록'}),h('section',{id:'page','aria-label':'게시판'})):h('div',{id:'main'},h('nav',{id:'cats','aria-label':'분류'}),h('div',{id:'listbox'}),h('aside',{id:'detail','aria-label':'내용'})),
   h('button',{id:'fab',cls:'go',onclick:()=>LOG()?write():addDlg()},W('+ 넣기','글쓰기'))));draw();detail()}
 const live=()=>[...S.it].filter(([,d])=>!d.trash);
 function draw(){note();if(LOG())return lgPage();side();list()}
-const unsaved=()=>{const t=pref('backup')||0;return[...S.recs.values()].filter(r=>r.u>t&&!r.rz&&r.id!=='settings'&&!isSt(r.id)&&!mvDone(r)).length};
-function note(){const n=$('#note');if(!n)return;const last=pref('backup')||0,ch=unsaved(),ms=[];if(S.warn)ms.push([S.warn,'확인',()=>{S.warn='';note()}]);
+const unsaved=soft=>{const t=pref('backup')||0;return[...S.recs.values()].filter(r=>r.u>t&&!r.rz&&r.id!=='settings'&&!isSt(r.id)&&!mvDone(r)&&!(soft&&sndDone(r))).length};
+function note(){sndDraw();const n=$('#note');if(!n)return;const last=pref('backup')||0,ch=unsaved(1),ms=[];if(S.warn)ms.push([S.warn,'확인',()=>{S.warn='';note()}]);
   if(L.mem&&!R.ready)ms.push(['이 화면에서는 저장이 안 돼요. 닫기 전에 백업 파일을 받아 두세요.','백업',backupDlg]);
   if(R.git&&R.err)ms.push([ghWhy(isNaN(R.err)?R.err:+R.err)+' 지금은 이 기기에만 저장돼요.','저장소 설정',ghDlg]);
   if(R.git&&R.pause)ms.push(['깃허브가 잠시 쉬어 달라고 해서 '+Math.max(1,Math.ceil((R.pause-Date.now())/6e4))+'분쯤 뒤에 이어서 올려요. 글과 그림은 이 기기에 있어요.']);
@@ -1639,7 +1650,7 @@ function resetDlg(){if(S.view==='write'||upping||S.busy)return toast(S.busy?'태
   const n=[S.maps.ooc,S.maps.pair,S.maps.log].map(m=>m.size),im=picIds().filter(i=>!isOrg(i)).length,what=[['OOC ',n[0],'개'],['페어 ',n[1],'개'],['페어 로그 ',n[2],'개'],['세트 ',S.maps.set.size,'개'],['시리즈 ',S.maps.ser.size,'개'],['그림 ',im,'장']].filter(x=>x[1]).map(x=>x.join('')).join(', ');if(!S.recs.size||!what)return toast('지울 글이 없어요. 이미 비어 있어요');
   let lost=0;const st=h('p',{id:'rs-st',role:'status'}),ok=h('input',{type:'checkbox',id:'rs-ok',onchange:()=>go.disabled=!ok.checked}),tx=h('span',{}),
     go=armed('모두 지우고 초기화',async()=>{go.disabled=ok.disabled=true;go.textContent='지우는 중…';const y=await wipeAll();if(!S.key)return;d.close();Object.assign(S,{view:'list',pid:null,open:null,home:false,sel:null,pick:null,tags:new Set,cat:'all',q:''});main();if(y)toast('초기화했어요. 비밀번호와 설정은 그대로예요')},'한 번 더 누르면 모두 지워요');go.id='rs-go';
-  const paint=()=>{const c=unsaved();ok.checked=false;go.disabled=true;st.replaceChildren(c?h('b',{},'아직 백업하지 않은 글이 '+c+'개 있어요.'):h('b',{},pref('mv')?'지금 있는 글은 모두 옮겼거나 백업 파일에 담았어요.':'지금 있는 글은 모두 백업 파일에 담았어요.'),lost?' 그림 '+lost+'장은 이 기기에 없어서 빠졌어요. 넣은 기기에서 먼저 백업해 주세요.':'');tx.textContent=c?'백업하지 않은 글까지 모두 지워도 괜찮아요':'사이트에 불러와서 글이 보이는 것까지 확인했어요'};
+  const paint=()=>{const c=unsaved(1),z=unsaved()-c;ok.checked=false;go.disabled=true;st.replaceChildren(c||z?h('b',{},[c&&'아직 백업하지 않은 글이 '+c+'개 있어요.',z&&'사이트로 보낸 OOC '+z+'개는 사이트에서 보이는지 먼저 확인하세요.'].filter(Boolean).join(' ')):h('b',{},pref('mv')?'지금 있는 글은 모두 옮겼거나 백업 파일에 담았어요.':'지금 있는 글은 모두 백업 파일에 담았어요.'),lost?' 그림 '+lost+'장은 이 기기에 없어서 빠졌어요. 넣은 기기에서 먼저 백업해 주세요.':'');tx.textContent=c?'백업하지 않은 글까지 모두 지워도 괜찮아요':'사이트에 불러와서 글이 보이는 것까지 확인했어요'};
   const d=modal('아티팩트 초기화',[h('p',{},'이 아티팩트에 저장된 '+what+(what.endsWith('장')?'을':'를')+' 모두 지워요. 휴지통과 복사 기록도 비워요.'),h('p',{},'비밀번호와 설정(내 태그, 분류, 이름)은 남고, 사이트에 있는 글은 그대로예요.'),
     h('div',{cls:'opt'},h('h3',{},'1. 백업 파일 받기'),st,h('button',{id:'rs-bk',cls:'go',onclick:async e=>{lost=0;const y=await takeBackup(e.target,jsonName(),async()=>{const o=await vaultParts(false);lost=o.lost;return new Blob(o,{type:'application/json'})});if(y)paint()}},'백업 파일 받기')),
     h('div',{cls:'opt'},h('h3',{},'2. 사이트에 불러오기'),h('p',{},'사이트에서 백업을 열고 백업 파일 고르기로 이 파일을 넣으세요. 비밀번호를 물으면 이 아티팩트의 비밀번호를 넣으세요.')),
@@ -1657,7 +1668,7 @@ async function mergeSame(v){const was=new Map([...S.recs].map(([i,r])=>[i,r.u]))
   const m=modal('완전히 삭제했던 글이 있어요',[h('p',{},(n?n+'개를 불러왔어요. ':'')+'이 백업에는 전에 완전히 삭제한 글이나 페어 '+back.length+'개도 들어 있어요. 되살릴까요?')],h('button',{id:'i-back',cls:'go',onclick:async e=>{e.target.disabled=true;for(const[i,d]of back){for(const k in d.imgs||{})IM.set(k,d.imgs[k]);await save(i,d)}await takeBlobs(v);m.close();draw();toast(back.length+'개를 되살렸어요')}},'되살리기'))}
 function importDlg(v){if(v.h.id===S.h.id)return mergeSame(v).catch(()=>toast('백업 파일을 불러오지 못했어요'));
   const p=h('input',{type:'password',id:'i-pw',autocomplete:'off'}),er=h('p',{cls:'err',role:'alert'});
-  const d=modal('백업 불러오기',[h('label',{for:'i-pw'},'이 백업 파일의 비밀번호',p),er],h('button',{cls:'go',onclick:async e=>{e.target.disabled=true;try{const c=await addForeign(v,p.value);S.foreign=null;document.querySelectorAll('dialog').forEach(x=>x.close());draw();toast(merged(c)+'.','',null,6000)}catch(x){er.textContent='비밀번호가 맞지 않아요.';e.target.disabled=false}}},'불러오기'))}
+  const d=modal('백업 불러오기',[h('label',{for:'i-pw'},'이 백업 파일의 비밀번호',p),er],h('button',{cls:'go',onclick:async e=>{e.target.disabled=true;try{const c=await addForeign(v,p.value,null,askDup);if(!c){e.target.disabled=false;return}S.foreign=null;document.querySelectorAll('dialog').forEach(x=>x.close());draw();toast(merged(c)+'.',c.old?'뺀 글 다시 고르기':'',()=>{askAll=true;importDlg(v)},c.old?9000:6000)}catch(x){er.textContent='비밀번호가 맞지 않아요.';e.target.disabled=false}}},'불러오기'))}
 
 /* ---------- 파일 없이 옮기기: 글만 눌러 담아 이 보관함 열쇠로 잠근 뒤 글자로 복사한다. 받는 쪽은 붙여넣기만 하면 합친다. 그림은 담지 않는다 ---------- */
 const MV=/^\s*OOC-MOVE-1\|/,mvAd=enc.encode('ooc-move'),hasPic=d=>imgsOf(d).length>0;
@@ -1665,27 +1676,93 @@ const MV=/^\s*OOC-MOVE-1\|/,mvAd=enc.encode('ooc-move'),hasPic=d=>imgsOf(d).leng
 const mvDone=r=>{const t=pref('mv')||0;if(!t||r.u>t)return false;const d=S.it.get(r.id);return!d||!hasPic(d)};
 function mvList(all){const t=all?0:pref('mv')||0,bk0=pref('backup')||0,L=[],need=new Set,n={o:0,l:0,p:0},U=i=>S.recs.get(i)?.u||0,add=(i,d,u=U(i))=>{const{imgs,...x}=d;L.push([i,u,x])};let pics=0;
   for(const[i,d]of S.maps.ooc)if(!d.trash&&U(i)>t){add(i,d);n.o++}for(const[i,d]of S.maps.log)if(!d.trash){if(hasPic(d)){if(U(i)>bk0)pics++}else if(U(i)>t){add(i,d);n.l++;need.add(d.pid)}}for(const m of[S.maps.set,S.maps.ser])for(const[i,d]of m)if(!d.trash&&U(i)>t){add(i,d);if(d.pid)need.add(d.pid)}
-  for(const[i,d]of S.maps.pair)if(!d.trash&&(need.has(i)||U(i)>t)){const pic=imgsOf(d).length>0,{hd,ht,...x}=d;if(pic)x.pf=(d.pf||[]).map(o=>({n:o?.n||''}));add(i,x,U(i)-(pic?1:0));n.p++}return{L,pics,n}}
+  for(const[i,d]of S.maps.pair)if(!d.trash&&(need.has(i)||U(i)>t)){const pic=imgsOf(d).length>0,{hd,ht,...x}=d;if(pic)x.pf=(d.pf||[]).map(o=>({n:o?.n||''}));add(i,x,U(i)-(pic?1:0));n.p++}return{L:withKin(L),pics,n,k:L.length}}
 async function mvPack(L,pics){const raw=await flate(enc.encode(JSON.stringify({L,pics})),1),iv=rnd(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:mvAd},S.key,raw);return['OOC-MOVE-1',b64(enc.encode(JSON.stringify(S.h))),b64(iv),b64(ct),'END'].join('|')}
 function mvBox(){let all=!pref('mv'),pk=null,my=0;const st=h('p',{id:'b-mvs',role:'status'}),go=h('button',{id:'b-mv',cls:'go',disabled:true,onclick:async()=>{if(pk&&await copy(pk.t)){nx.hidden=false;toast('복사했어요. 이제 사이트에 붙여넣으세요')}}},'글 복사하기'),
     nx=h('div',{hidden:true,style:'display:grid;gap:8px'},h('p',{},'사이트를 열고 아무 데나 '+pasteKey+'로 붙여넣으세요. 폰에서는 사이트의 백업에서 복사한 글 붙여넣기를 누르세요.'),h('div',{},h('button',{id:'b-mvok',onclick:()=>{pref('mv',pk.at);all=false;ck.checked=false;cl.hidden=false;mk();note();toast('다음부터는 새 글만 복사해요')}},'사이트에 잘 들어갔어요'))),
     ck=h('input',{type:'checkbox',id:'b-mva',onchange:()=>{all=ck.checked;mk()}}),cl=h('label',{cls:'ck',hidden:all},ck,'전에 옮긴 글까지 모두');
-  const mk=async()=>{const k=++my,{L,pics,n}=mvList(all);pk=null;go.disabled=true;nx.hidden=true;const p=pics?' 그림이 든 글 '+pics+'개는 빠져요. 백업 파일로 옮겨 주세요.':'';if(!L.length)return st.textContent='새로 옮길 글이 없어요.'+p;st.textContent='준비하는 중이에요…';const at=Date.now(),t=await mvPack(L,pics);if(k!==my||!S.key)return;pk={t,at};go.disabled=false;st.textContent=[n.o&&'OOC '+n.o+'개',n.l&&'페어 로그 '+n.l+'개',n.p&&'페어 '+n.p+'개',n.o+n.l+n.p<L.length&&'세트와 시리즈 '+(L.length-n.o-n.l-n.p)+'개'].filter(Boolean).join(', ')+'를 옮겨요.'+p+(t.length>9e5?' 글이 많아서 폰에서는 복사가 안 될 수 있어요. 그때는 백업 파일을 쓰세요.':'')};mk();
+  const mk=async()=>{const k=++my,{L,pics,n,k:nk}=mvList(all);pk=null;go.disabled=true;nx.hidden=true;const p=pics?' 그림이 든 글 '+pics+'개는 빠져요. 백업 파일로 옮겨 주세요.':'';if(!L.length)return st.textContent='새로 옮길 글이 없어요.'+p;st.textContent='준비하는 중이에요…';const at=Date.now(),t=await mvPack(L,pics);if(k!==my||!S.key)return;pk={t,at};go.disabled=false;st.textContent=[n.o&&'OOC '+n.o+'개',n.l&&'페어 로그 '+n.l+'개',n.p&&'페어 '+n.p+'개',n.o+n.l+n.p<nk&&'세트와 시리즈 '+(nk-n.o-n.l-n.p)+'개'].filter(Boolean).join(', ')+'를 옮겨요.'+p+(t.length>9e5?' 글이 많아서 폰에서는 복사가 안 될 수 있어요. 그때는 백업 파일을 쓰세요.':'')};mk();
   return h('div',{cls:'opt'},h('h3',{},'파일 없이 사이트로 옮기기'),h('p',{cls:'small'},'글을 암호화해서 복사해요. 사이트에 붙여넣으면 지금 있는 글에 합쳐져요.'),st,cl,go,nx)}
 /* 사이트에서: 버튼으로 붙여넣기. 자동으로 읽지 못하면 칸을 연다 */
 async function mvPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(MV.test(t))return moveIn(t);const ta=h('textarea',{id:'mv-t',rows:5,placeholder:'여기에 붙여넣으세요',oninput:()=>MV.test(ta.value)&&moveIn(ta.value)}),m=modal('복사한 글 붙여넣기',[h('p',{},t.trim()?'지금 복사된 것은 옮길 글이 아니에요. 아티팩트의 백업에서 글 복사하기를 누른 뒤 아래에 붙여넣으세요.':'아티팩트의 백업에서 글 복사하기를 누른 뒤 아래에 붙여넣으세요.'),ta]);m.dataset.mv='1';ta.focus()}
 document.addEventListener('paste',e=>{if(!S.key)return;const t=e.clipboardData?.getData('text')||'';if(!MV.test(t.slice(0,60)))return;e.preventDefault();e.stopImmediatePropagation();moveIn(t)},true);
 let mvIn=false;
-async function moveIn(t){if(mvIn)return;const p=t.replace(/\s+/g,'').split('|');let H;try{if(p.length!==5||p[4]!=='END')throw 0;H=JSON.parse(dec.decode(un64(p[1])));if(!H.id||!H.salt)throw 0}catch(e){return toast('복사한 글이 중간에 잘렸어요. 아티팩트에서 다시 복사해 주세요.','',null,6000)}
-  const shut=()=>document.querySelectorAll('dialog[data-mv],dialog:has(#b-pst)').forEach(d=>d.close()),me=S.key,open1=async k=>JSON.parse(dec.decode(await flate(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p[2]),additionalData:mvAd},k,un64(p[3]))),0)));
-  const put=async raw=>{const k=raw?await importDek(raw):S.key,{L,pics}=await open1(k);if(S.key!==me)return;/* 이미 있는 페어는 건드리지 않는다. 담아 온 페어에는 그림이 빠져 있다 */const T=[];for(const[i,u,d]of L){if(d.kind==='pair'){const x=S.maps.pair.get(i);if(x){if(x.trash){const y={...x};delete y.trash;await save(i,y)}continue}}T.push([i,u,d])}
-      const items=[];for(let i=0;i<T.length;i+=300)items.push(...await Promise.all(T.slice(i,i+300).map(([i,u,d])=>seal(k,i,u,d))));shut();const v={app:'ooc-archive',v:1,at:Date.now(),h:H,items,blobs:[]},tail=pics?' 그림이 든 글 '+pics+'개는 백업 파일로 옮겨 주세요.':'';
-      if(!raw){const was=new Map([...S.recs].map(([i,r])=>[i,r.u]));await absorb(items);const nw=[...S.recs.values()].filter(r=>was.get(r.id)!==r.u);await track(store(nw));draw();LOG()?0:detail();return toast((nw.length?nw.length+'개를 옮겨 왔어요.':'새로 넣을 글이 없어요. 이미 모두 있어요.')+tail,'',null,6000)}
-      const c=await addForeign(v,null,raw);if(S.key!==me)return;draw();LOG()?0:detail();toast(merged(c)+'.'+tail,'',null,6000)};
-  mvIn=true;try{if(H.id===S.h.id)return await put(null);let keys={};try{keys=await unseal(S.key,pref('fk'))}catch(e){}if(keys[H.id])try{return await put(un64(keys[H.id]))}catch(e){}
-    if($('#mv-pw'))return;const pw1=h('input',{type:'password',id:'mv-pw',autocomplete:'off',onkeydown:e=>{if(e.key==='Enter')go.click()}}),er=h('p',{cls:'err',role:'alert'}),ck=h('input',{type:'checkbox',id:'mv-ck',checked:true}),go=h('button',{id:'mv-go',cls:'go',onclick:async()=>{go.disabled=true;er.textContent='';let raw;try{raw=await unwrap(pw1.value,H)}catch(e){er.textContent='비밀번호가 맞지 않아요.';go.disabled=false;return}try{await put(raw);if(ck.checked&&S.key===me)pref('fk',await seal(S.key,'fk',Date.now(),{...keys,[H.id]:b64(raw)}));if(m.isConnected)m.close()}catch(e){er.textContent='글을 옮기지 못했어요. 아티팩트에서 다시 복사해 주세요.';go.disabled=false}}},'옮겨 넣기');
-    const m=modal('복사한 글 옮겨 넣기',[h('p',{},'아티팩트의 비밀번호를 넣으면 글이 합쳐져요.'),h('label',{for:'mv-pw'},'아티팩트 비밀번호',pw1),er,h('label',{cls:'ck'},ck,'이 기기에서는 다음부터 묻지 않기')],go);m.dataset.mv='1';pw1.focus()}
-  catch(e){toast('글을 옮기지 못했어요. 아티팩트에서 다시 복사해 주세요.','',null,6000)}finally{mvIn=false}}
+/* 옮겨 온 글을 합친다. 다 합쳤으면 true, 그만두었으면 false. box: 링크로 받아 둔 묶음 */
+async function moveIn(t,box){if(mvIn||!S.key)return false;const p=t.replace(/\s+/g,'').split('|');let H;try{if(p.length!==5||p[4]!=='END')throw 0;H=JSON.parse(dec.decode(un64(p[1])));if(!H.id||!H.salt)throw 0}catch(e){toast((box?'보낸 글':'복사한 글')+'이 중간에 잘렸어요. 아티팩트에서 다시 '+(box?'보내':'복사해')+' 주세요.','',null,6000);return!!box}
+  const again=box?'아티팩트에서 다시 보내 주세요.':'아티팩트에서 다시 복사해 주세요.',shut=()=>document.querySelectorAll('dialog[data-mv],dialog:has(#b-pst)').forEach(d=>d.close()),me=S.key,open1=async k=>JSON.parse(dec.decode(await flate(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(p[2]),additionalData:mvAd},k,un64(p[3]))),0)));
+  const put=async(k,x)=>{const{L,pics}=x;/* 이미 있는 페어는 건드리지 않는다. 담아 온 페어에는 그림이 빠져 있다 */const T=[];for(const[i,u,d]of L){if(d.kind==='pair'){const x=S.maps.pair.get(i);if(x){if(x.trash){const y={...x};delete y.trash;await save(i,y)}continue}}T.push([i,u,d])}
+      /* 받는 쪽에서 묶음 이름을 바꿨으면 이어지는 새 글도 그 이름을 따른다 */
+      const al=new Map;for(const[i,,d]of T){const g=!d.kind&&d.group,x=g&&S.maps.ooc.get(i);if(x&&x.group&&x.group!==g)al.set(g,x.group)}if(al.size)for(const x of T)if(!x[2].kind&&al.has(x[2].group)&&!S.maps.ooc.has(x[0]))x[2]={...x[2],group:al.get(x[2].group)};
+      const items=[];for(let i=0;i<T.length;i+=300)items.push(...await Promise.all(T.slice(i,i+300).map(([i,u,d])=>seal(k,i,u,d))));shut();
+      const c=await addForeign({app:'ooc-archive',v:1,at:Date.now(),h:H,items,blobs:[]},null,k,askDup);if(S.key!==me)return false;if(!c){toast('아직 넣지 않았어요');return false}
+      draw();LOG()?0:detail();toast(merged(c)+'.'+(pics?' 그림이 든 글 '+pics+'개는 백업 파일로 옮겨 주세요.':''),c.old?'뺀 글 다시 고르기':'',()=>{askAll=true;moveIn(t,box)},c.old?9000:6000);return true};
+  mvIn=true;try{if(H.id===S.h.id)return await put(S.key,await open1(S.key));
+    let keys={};try{keys=await unseal(S.key,pref('fk'))}catch(e){}if(keys[H.id]){let k,x=null;try{k=await importDek(un64(keys[H.id]));x=await open1(k)}catch(e){}if(x)return await put(k,x)}
+    /* 이 브라우저에서 처음 받는 아티팩트면 그 비밀번호를 한 번 묻는다 */
+    const got=await new Promise(ok=>{const pw1=h('input',{type:'password',id:'mv-pw',autocomplete:'off',onkeydown:e=>{if(e.key==='Enter')go.click()}}),er=h('p',{cls:'err',role:'alert'}),ck=h('input',{type:'checkbox',id:'mv-ck',checked:true}),go=h('button',{id:'mv-go',cls:'go',onclick:async()=>{go.disabled=true;er.textContent='';let raw;try{raw=await unwrap(pw1.value,H)}catch(e){er.textContent='비밀번호가 맞지 않아요.';go.disabled=false;return}ok({raw,ck:ck.checked});m.close()}},'옮겨 넣기');
+      const m=modal(box?'아티팩트에서 보낸 OOC 받기':'복사한 글 옮겨 넣기',[h('p',{},'아티팩트의 비밀번호를 넣으면 글이 합쳐져요.'),h('label',{for:'mv-pw'},'아티팩트 비밀번호',pw1),er,h('label',{cls:'ck'},ck,'이 기기에서는 다음부터 묻지 않기')],go);m.dataset.mv='1';m.onkill=()=>ok(null);m.addEventListener('close',()=>ok(null));pw1.focus()});
+    if(!got||S.key!==me)return false;const k=await importDek(got.raw),x=await open1(k);if(got.ck&&S.key===me)pref('fk',await seal(S.key,'fk',Date.now(),{...keys,[H.id]:b64(got.raw)}));return await put(k,x)}
+  catch(e){console.error(e);if(S.key===me)toast('글을 옮기지 못했어요. '+again,'',null,6000);return!!box&&e?.name==='OperationError'}finally{mvIn=false}}
+/* ---------- 받을 때 중복 고르기: 있던 글과 겹치는 글을 나란히 보여주고 뺄지 정한다. 겹치는 글이 없으면 묻지 않는다(1), 그만두면 0 ---------- */
+/* 한 번 뺀 글은 그 글과 겹친 글에 적어 두고(xo: 글id@시각) 다음에는 묻지 않고 뺀다. 아티팩트에서 고친 글은 시각이 달라져서 다시 묻는다. 알림의 버튼으로 다시 고를 수 있다 */
+let askAll=false;
+async function askDup(F){const me=S.key,D=[],XO=new Map,key=g=>g.r.id+'@'+g.r.u;let t=performance.now(),wait=null,dead=false;if(!askAll)for(const[i,d]of S.maps.ooc)if(!d.trash)for(const k of d.xo||[])XO.set(k,i);askAll=false;
+  const keep=async()=>{const ch=new Map;for(const g of D)if(g.skip&&g.same){const o=ch.get(g.same)||S.maps.ooc.get(g.same);if(o&&!o.xo?.includes(key(g)))ch.set(g.same,{...o,xo:[...(o.xo||[]),key(g)].slice(-40)})}if(ch.size)await saveAll(ch)};
+  for(let i=0;i<F.length;i++){const g=F[i],was=XO.get(key(g));if(was){g.skip=true;g.same=was;g.old=1;continue}const m=findDup(g.d.body,null,S.maps.ooc);if(m){g.m=m;if(!m.trash)g.same=m.id;D.push(g)}
+    if(performance.now()-t>14){if(!wait&&F.length>20&&i<F.length*.7){wait=modal('받은 글 확인',[h('p',{id:'ad-w',role:'status'},'')]);wait.onkill=()=>dead=true;wait.addEventListener('close',()=>dead=true)}if(wait)wait.querySelector('#ad-w').textContent='이미 있는 글과 겹치는지 보는 중이에요… '+(i+1)+' / '+F.length;await nap(0);if(S.key!==me||dead)return 0;t=performance.now()}}
+  if(wait){wait.onkill=null;wait.remove()}if(!D.length)return 1;
+  const exact=g=>g.m.kind==='same'&&!g.m.trash,rank=g=>g.m.trash?0:g.m.pct+(exact(g)?1:0);for(const g of D){g.keep0=exact(g)&&!g.skip&&!!g.d.group;if(!exact(g))g.skip=false}D.sort((a,b)=>rank(b)-rank(a));
+  const see=new Set;let show=60;const box=h('div',{style:'display:grid;gap:12px'}),sum=h('p',{id:'ad-n',role:'status'}),qk=h('div',{cls:'chips'});
+  const say=m=>{const w=m.kind==='same'?'글자까지 똑같은 글':m.kind==='flip'?'이름 자리만 다른 글':m.pct+'% 비슷한 글';return m.trash?'휴지통에 '+w+'이 있어요':w+'이 이미 있어요'};
+  const lines=(a,b)=>{const w=new Set(b.split('\n').map(norm));return a.split('\n').map(l=>l.trim()&&!w.has(norm(l))?h('mark',{},l+'\n'):l+'\n')};
+  const card=(g,i)=>{const o=S.maps.ooc.get(g.m.id),same=g.m.kind==='same',on=see.has(g),long=Math.max(g.d.body.length,o?.body.length||0)>260;return h('div',{cls:'ad'+(g.skip?' off':'')},h('div',{cls:'gh'},h('b',{},say(g.m)),h('label',{cls:'ck'},h('input',{type:'checkbox',id:'ad-'+i,checked:!!g.skip,onchange:e=>{g.skip=e.target.checked;dr();$('#ad-'+i)?.focus()}}),'이 글은 빼기')),
+      g.keep0&&!g.skip&&h('p',{cls:'small'},'연계 묶음 “'+(g.d.group||'')+'”의 '+(g.d.n||1)+'번이라 묶음이 끊기지 않게 넣기로 해 뒀어요.'),
+      h('div',{cls:'two'},h('div',{},h('span',{cls:'small'},'받은 글'),h('b',{},g.d.title),h('pre',{cls:on?'':'cl'},same||!o?g.d.body:lines(g.d.body,o.body))),h('div',{},h('span',{cls:'small'},'있던 글'),h('b',{},o?.title||''),h('pre',{cls:on?'':'cl'},same||!o?o?.body||'':lines(o.body,g.d.body)))),
+      long&&h('div',{},h('button',{cls:'bare',onclick:()=>{on?see.delete(g):see.add(g);dr()}},on?'접기':'모두 보기')))};
+  const all=f=>()=>{for(const g of D)g.skip=f(g);dr()},go=h('button',{id:'ad-go',cls:'go'});
+  const dr=()=>{const k=F.filter(g=>!g.skip).length,x=D.filter(g=>g.skip).length,od=F.filter(g=>g.old).length,nw=F.length-D.length-od;sum.textContent='받은 글 '+(F.length-od)+'개 가운데 '+D.length+'개가 있던 글과 겹쳐요.'+(nw?' 겹치지 않는 새 글 '+nw+'개는 그대로 들어가요.':'');
+    const is=f=>D.every(g=>!!g.skip===!!f(g));qk.replaceChildren(...[['ad-all','겹치는 글 모두 빼기',()=>true],['ad-ex','똑같은 글만 빼기',exact],['ad-no','모두 넣기',()=>false]].map(([id,n,f])=>h('button',{id,type:'button','aria-pressed':String(is(f)),onclick:all(f)},n)));
+    go.textContent=k?k+'개 넣기'+(x?' ('+x+'개 빼기)':''):'모두 빼고 끝내기';box.replaceChildren(...D.slice(0,show).map(card),D.length>show?h('button',{onclick:()=>{show+=60;dr()}},'더 보기 ('+(D.length-show)+'개 남음)'):'')};dr();
+  return new Promise(ok=>{const m=modal('겹치는 글이 있어요',[sum,qk,box],go);go.onclick=async()=>{go.disabled=true;await keep();ok(2);m.close()};m.onkill=()=>ok(0);m.addEventListener('close',()=>ok(0));go.focus()})}
+/* ---------- 사이트로 보내기(아티팩트): 아티팩트는 바깥으로 직접 보낼 수 없어서, 안 보낸 OOC를 암호문으로 링크에 실어 사이트를 새 탭으로 연다.
+   주소의 # 뒤는 서버로 가지 않는다. 어디까지 보냈는지는 설정(snt: [시각, 글 id])에 적는다 ---------- */
+const SITE='https://sss1huter.github.io/backuppage/',sndIs=(u,i)=>{const m=S.set.snt;return Array.isArray(m)&&(u<m[0]||u===m[0]&&i<=m[1])},sndDone=r=>IN_CLAUDE&&S.maps.ooc.has(r.id)&&sndIs(r.u,r.id);
+/* 연계 묶음의 일부만 새 글이어도 나머지 짝을 함께 담는다. 짝이 없으면 받는 쪽에서 다른 묶음으로 갈라진다 */
+const withKin=L=>{const on=new Set(L.map(x=>x[0])),gs=new Set(L.map(x=>x[2].kind?'':x[2].group).filter(Boolean));if(!gs.size)return L;const K=[];for(const[i,d]of S.maps.ooc)if(d.group&&gs.has(d.group)&&!d.trash&&!on.has(i))K.push([i,S.recs.get(i)?.u||0,d]);return[...L,...K]};
+const sndList=()=>{const t=pref('mv')||0,L=[];for(const[i,d]of S.maps.ooc){const u=S.recs.get(i)?.u||0;if(!d.trash&&u>t&&!sndIs(u,i))L.push([i,u,d])}return L.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1))};
+let snd={sig:'',pk:null,job:0,last:null,tm:0};
+/* 링크가 너무 길면 열리지 않아서, 먼저 넣은 글부터 들어가는 만큼만 담고 나머지는 이어서 보내게 한다 */
+async function sndMake(){const my=++snd.job,key=S.key,L=sndList(),{id,salt,iter,iv,ct,hu}=S.h,max=touchy()?9e4:4e5;let lim=max*.6,href='',part=[];
+  for(let k=0;k<8;k++){part=[];let z=0;for(const x of L){z+=x[2].body.length+260;if(part.length&&z>lim)break;part.push(x)}if(!part.length)return;
+    const raw=await flate(enc.encode(JSON.stringify({L:withKin(part),pics:0})),1),v=rnd(12),c=await crypto.subtle.encrypt({name:'AES-GCM',iv:v,additionalData:mvAd},key,raw),u=x=>x.replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+    href=SITE+'#mv='+[enc.encode(JSON.stringify({id,salt,iter,iv,ct,hu,n:part.length})),v,c].map(x=>u(b64(x))).join('.')+'.END';if(my!==snd.job||S.key!==key)return;
+    if(href.length>max?part.length>1:part.length<L.length&&href.length<max*.6&&k<3){lim*=.85*max/href.length;continue}break}
+  const e=part[part.length-1];snd.pk={href,n:part.length,mk:[e[1],e[0]]};sndDraw()}
+const sndGo=()=>{const p=snd.pk;if(p)setTimeout(async()=>{if(!S.key||snd.pk!==p)return;snd.last={n:p.n,from:S.set.snt||null};snd.pk=null;snd.sig='';await save('settings',{...S.set,snt:p.mk});note()},500)};
+async function sndBack(m){const x={...S.set};if(m)x.snt=m;else delete x.snt;snd.last=null;snd.pk=null;snd.sig='';await save('settings',x);note()}
+function sndDraw(){const b=$('#snd');if(!b)return;let k='',K=()=>[];
+  if(IN_CLAUDE){const L=LOG()?[]:sndList(),n=L.length,sig=n?n+':'+L[0][0]+':'+L[n-1][1]+L[n-1][0]:'',hold=S.busy||S.wait,l=LOG()?null:snd.last;if(sig!==snd.sig){snd.sig=sig;snd.pk=null;snd.job++;clearTimeout(snd.tm);snd.tm=0}
+    if(n&&!snd.pk&&!hold&&!snd.tm)snd.tm=setTimeout(()=>{snd.tm=0;if(S.key&&!S.busy&&!S.wait)sndMake().catch(e=>console.error(e))},500);
+    const p=snd.pk,t0=pref('backup')||0,old=n&&!S.set.snt&&t0?L.filter(x=>x[1]<=t0).length:0;k=[n,p?p.href.length+':'+p.n:'',hold,l&&l.n,old].join();
+    K=()=>[l&&h('span',{cls:'row'},'OOC '+l.n+'개를 사이트로 보냈어요. 사이트에서 비밀번호를 넣으면 들어가요.',h('button',{id:'snd-re',onclick:()=>sndBack(l.from)},'안 보이면 다시 보내기'),h('button',{id:'snd-ok',onclick:()=>{snd.last=null;note()}},'확인')),
+      n>0&&h('span',{cls:'row'},'사이트로 안 보낸 OOC '+n.toLocaleString()+'개',p?h('a',{id:'snd-go',cls:'go',href:p.href,target:'_blank',rel:'noopener',onclick:sndGo},p.n<n?'먼저 '+p.n.toLocaleString()+'개 보내기':'사이트로 보내기'):h('span',{cls:'small'},S.busy?'태그를 다 붙이면 보낼 수 있어요.':'준비하는 중이에요…'),old>0&&!hold&&h('button',{id:'snd-old',onclick:()=>sndBack([t0,'~'])},'백업 파일로 이미 옮긴 '+old.toLocaleString()+'개는 빼기'))]}
+  else{const n=inb.length?inN():0;k=[inb.length,n,inRun].join();K=()=>[inb.length>0&&h('span',{cls:'row'},inRun?'아티팩트에서 보낸 OOC '+n+'개를 받는 중이에요…':'아티팩트에서 보낸 OOC '+n+'개가 기다리고 있어요.',!inRun&&h('button',{id:'in-go',cls:'go',onclick:()=>inPull(1)},'받기'),!inRun&&h('button',{id:'in-no',onclick:inDrop},'버리기'))]}
+  if(b.dataset.k===k&&b.childNodes.length)return;b.dataset.k=k;const c=K().filter(Boolean);b.hidden=!c.length;b.replaceChildren(...c)}
+/* ---------- 링크로 받기(사이트): 온 암호문은 바로 이 기기에 넣어 두고 주소에서 지운다. 비밀번호로 연 뒤에 합치고, 합치기 전에는 버리지 않는다 ---------- */
+const Q=Object.assign(idb('ooc-archive-in'),{async all(){return this.mem?[...this.mem.values()]:await this.tx('readonly',s=>s.getAll())},async has(i){return this.mem?this.mem.has(i):!!await this.tx('readonly',s=>s.get(i))},
+  async put(r){if(this.mem)return void this.mem.set(r.id,r);await this.tx('readwrite',s=>s.put(r))},async del(i){if(this.mem)return void this.mem.delete(i);await this.tx('readwrite',s=>s.delete(i))}});
+let inb=[],inRun=false,inBad=false,inJob=IN_CLAUDE?null:inTake();
+const inH=r=>{try{return JSON.parse(dec.decode(un64(r.t.split('|')[1])))}catch(e){return{}}},inN=()=>inb.reduce((a,r)=>a+(r.n||0),0);
+async function inTake(){const m=/^#mv=([\s\S]*)$/.exec(location.hash);if(!m)return;const x=m[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+  const p=x.split('.');if(p.length!==4||p[3]!=='END'||!/^[\w.-]+$/.test(x)||x.length>4e6){inBad=true;return}const pad=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');return s+'='.repeat((4-s.length%4)%4)},t=['OOC-MOVE-1',...p.slice(0,3).map(pad),'END'].join('|'),r={id:'in-'+hex(await crypto.subtle.digest('SHA-1',enc.encode(t))),t,at:Date.now()};r.n=Math.max(0,Math.min(1e5,inH(r).n|0));
+  if(!Q.db&&!Q.mem)await Q.open();try{await Q.put(r)}catch(e){Q.mem=Q.mem||new Map;Q.mem.set(r.id,r)}}
+async function inLoad(){try{await inJob;if(!Q.db&&!Q.mem)await Q.open();const A=await Q.all();for(const r of A)if(r.at<Date.now()-60*864e5)await Q.del(r.id);inb=A.filter(r=>r.at>=Date.now()-60*864e5).sort((a,b)=>a.at-b.at)}catch(e){inb=[]}}
+/* 사이트의 최신 글을 다 받은 뒤에 견준다. 다른 창을 쓰는 중이면 끼어들지 않고 받기 버튼만 보여준다 */
+async function inPull(force){if(IN_CLAUDE||!S.key||inRun)return;await inLoad();if(inBad){inBad=false;toast('보낸 글이 중간에 잘렸어요. 아티팩트에서 다시 보내 주세요.','',null,6000)}if(!inb.length||!S.key||inRun)return note();if(!force&&(document.querySelector('dialog[open]')||S.view==='write'))return note();
+  const k=S.key;inRun=true;note();try{for(let t=0;t<20000&&S.key===k&&(S.wait||R.git&&R.busy);t+=250)await nap(250);
+    for(const r of[...inb]){if(S.key!==k)return;if(!await Q.has(r.id).catch(()=>true)){inb=inb.filter(x=>x!==r);continue}const y=await moveIn(r.t,1);if(S.key!==k||!y)break;await Q.del(r.id).catch(()=>{});inb=inb.filter(x=>x!==r)}}finally{inRun=false;if(S.key)note()}}
+async function inDrop(){const A=inb;for(const r of A)await Q.del(r.id).catch(()=>{});inb=[];note();toast('보낸 OOC를 버렸어요','되돌리기',async()=>{for(const r of A)await Q.put(r).catch(()=>{});inb=A;note()})}
+window.addEventListener('hashchange',()=>{if(IN_CLAUDE||!location.hash.startsWith('#mv='))return;inJob=inTake();if(S.key)inPull();else boot()});
 /* ---------- AI 직접 연결: github.io에서만. 열쇠는 보관함 열쇠로 잠가 이 기기에만 두고, 저장소나 백업에는 넣지 않는다 ---------- */
 const aiName=()=>sample&&sample.n||'Claude';
 const AIS={
@@ -1813,7 +1890,7 @@ addEventListener('online',()=>{if(S.off)resync()});
 setInterval(()=>{if(document.visibilityState==='visible'&&S.key&&R.git&&!R.busy&&!R.pause&&(!R.err||R.err==='422'||R.err==='x')&&$('#app'))R.run()},9e4);
 /* 자정을 넘겨 다시 보면 디데이를 새로 센다 */
 const ddTick=()=>{if(document.visibilityState==='visible'&&S.key&&LOG()&&ddOn&&ddOn!==day(Date.now())&&(S.view==='home'||S.view==='time'||S.view==='list')&&!document.querySelector('dialog'))draw()};setInterval(ddTick,6e4);document.addEventListener('visibilitychange',ddTick);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S.key){flushBody();flushSt().catch(()=>{});stash().catch(()=>{});if(R.git&&R.left)R.kick(300)}if(document.visibilityState==='visible'&&!idle())resync()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S.key){flushBody();flushSt().catch(()=>{});stash().catch(()=>{});if(R.git&&R.left)R.kick(300)}if(document.visibilityState==='visible'&&!idle()){resync();inPull()}});
 boot();
 }
 </script>
